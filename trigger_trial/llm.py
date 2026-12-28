@@ -15,7 +15,7 @@ EFFORT = "high"
 MAX_TOKENS = 65536  # the default per request; thinking counts towards it
 USD_PER_INPUT_TOKEN, USD_PER_OUTPUT_TOKEN = 1.50 / 1e6, 7.50 / 1e6  # paid list price, Standard tier, read 28 Dec 2026
 PACE_SECONDS = 0  # least time between two call starts, set by run_gate0.py --pace
-BUDGET_USD = 25.0
+BUDGET_USD = 60.0
 WORST_CALL_USD = MAX_TOKENS * USD_PER_OUTPUT_TOKEN + 20000 * USD_PER_INPUT_TOKEN
 
 

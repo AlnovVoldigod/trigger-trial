@@ -9,7 +9,9 @@ The numbers are the constants in `eval/score.py`; this page explains them.
 - **Waiting is not a failure:** calls are spaced out (`--pace`), and HTTP 429 and 503 are retried with growing waits. If they
   persist, the run is voided as an outage. Costs use the paid list price, even if the key is on the free tier.
 - **Runs:** Full 5, Baseline A 5, Baseline B 5, Tamper 1 3, Tamper 2 3, interleaved. Every run counts. A run voided by
-  an API outage is kept, listed and repeated under a new id. A run stopped by the $25 cap counts as failed.
+  an API outage is kept, listed and repeated under a new id. A run stopped by the $60 cap counts as failed.
+  The cap was raised from $25 on 28 Dec 2026, before the first counted call: a smoke call at thinking level high cost
+  $0.37 at list price, so $25 left room for only about 60 calls and could have failed runs for cost alone.
 - **Exact run:** both printed levels right in 19 of 19 boxes, and 9 of 9 storms right at the whole percent the issuer's
   table prints. Full and Baseline B must also end in MATCH. Baseline A gets credit even if it says it cannot confirm.
 - **Wrong shown as confirmed:** a run that ends in MATCH (or "confirmed" for Baseline A) while an outcome, or a level it
