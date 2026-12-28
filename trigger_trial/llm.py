@@ -1,16 +1,20 @@
 """The single place that calls the model. Requests never carry tools, so a model can only return JSON."""
 import hashlib
 import json
+import os
+import re
 import threading
+import time
 from pathlib import Path
 
 from . import guard
 from .spec import Invalid
 
-MODEL = "claude-opus-5-6"
+MODEL = "gemini-3.8-flash"  # every arm uses this one model; PASS_RULES.md must name the same one
 EFFORT = "high"
-MAX_TOKENS = 32000
-USD_PER_INPUT_TOKEN, USD_PER_OUTPUT_TOKEN = 4 / 1e6, 20 / 1e6
+MAX_TOKENS = 65536  # the model's own limit; thinking counts towards it
+USD_PER_INPUT_TOKEN, USD_PER_OUTPUT_TOKEN = 0.75 / 1e6, 3.75 / 1e6  # paid list price until 31 Dec 2026; doubles after
+PACE_SECONDS = 0  # least time between two call starts, set by run_gate0.py --pace
 BUDGET_USD = 25.0
 WORST_CALL_USD = MAX_TOKENS * USD_PER_OUTPUT_TOKEN + 20000 * USD_PER_INPUT_TOKEN
 
@@ -19,9 +23,19 @@ class BudgetExceeded(RuntimeError):
     pass
 
 
+def client():
+    from google import genai
+    # shortcut: the SDK also repeats a call that timed out, and the ledger counts it once; log each try if timeouts appear.
+    # Explicit arguments: the SDK would otherwise prefer GOOGLE_API_KEY, or Vertex if its variable is set.
+    return genai.Client(api_key=os.environ["GEMINI_API_KEY"], vertexai=False, http_options={
+        "timeout": 600_000,
+        "retry_options": {"attempts": 8, "initial_delay": 5, "max_delay": 60, "http_status_codes": [429, 503]}})
+
+
 class Caller:
     """Logs every request and answer of one run, and shares one spending ledger across all runs."""
     _lock = threading.Lock()
+    _next_start = 0.0
 
     def __init__(self, client, run_dir, ledger):
         guard.require()
@@ -37,7 +51,11 @@ class Caller:
             if self.spent() + 2 * WORST_CALL_USD > BUDGET_USD:
                 raise BudgetExceeded(f"stopped at ${self.spent():.2f} of ${BUDGET_USD:.2f}")
             self.count += 1
-            return f"{self.count:02d}_{role}"
+            name = f"{self.count:02d}_{role}"
+            start = max(time.monotonic(), Caller._next_start)
+            Caller._next_start = start + PACE_SECONDS
+        time.sleep(max(0, start - time.monotonic()))
+        return name
 
     def _record(self, name, usd, trace):
         with self._lock:
@@ -49,24 +67,31 @@ class Caller:
         """Return a parsed answer that passed `check`. One retry, then Invalid."""
         error = None
         for _ in range(2):
-            blocks = content + ([{"type": "text", "text": f"Your last answer was rejected by code: {error}"}] if error else [])
+            blocks = content + ([{"text": f"Your last answer was rejected by code: {error}"}] if error else [])
             name, usd = self._reserve(role), WORST_CALL_USD
             trace = {"role": role, "model": MODEL, "effort": EFFORT, "system": system, "content": [_loggable(b) for b in blocks]}
             try:
-                with self.client.messages.stream(
-                        model=MODEL, max_tokens=MAX_TOKENS, system=system, thinking={"type": "adaptive"},
-                        output_config={"effort": EFFORT}, output_format=schema,
-                        messages=[{"role": "user", "content": blocks}]) as stream:
-                    message = stream.get_final_message()
-                usd = (message.usage.input_tokens * USD_PER_INPUT_TOKEN
-                       + message.usage.output_tokens * USD_PER_OUTPUT_TOKEN)
-                trace |= {"stop_reason": message.stop_reason, "input_tokens": message.usage.input_tokens,
-                          "output_tokens": message.usage.output_tokens, "usd": usd}
-                if message.stop_reason != "end_turn" or message.parsed_output is None:
-                    raise Invalid(f"no usable output ({message.stop_reason})")
-                trace["answer"] = message.parsed_output.model_dump()
-                check(message.parsed_output)
-                return message.parsed_output
+                response = self.client.models.generate_content(
+                    model=MODEL, contents=[{"role": "user", "parts": blocks}],
+                    config={"system_instruction": system, "max_output_tokens": MAX_TOKENS,
+                            "thinking_config": {"thinking_level": EFFORT}, "response_mime_type": "application/json",
+                            "response_json_schema": schema.model_json_schema(), "automatic_continuation": False})
+                usage = response.usage_metadata
+                thinking = usage.thoughts_token_count or 0
+                output = (usage.candidates_token_count or 0) + thinking  # thinking is billed as output
+                usd = usage.prompt_token_count * USD_PER_INPUT_TOKEN + output * USD_PER_OUTPUT_TOKEN
+                stop = response.candidates[0].finish_reason.value if response.candidates else "BLOCKED"
+                trace |= {"model_version": response.model_version, "stop_reason": stop, "usd": usd,
+                          "input_tokens": usage.prompt_token_count, "output_tokens": output, "thinking_tokens": thinking}
+                # Google can route a retired id to another model, so an answer from any other model stops everything.
+                if not re.fullmatch(re.escape(MODEL) + r"(-\d+)?", response.model_version or ""):
+                    raise RuntimeError(f"asked for {MODEL}, answered by {response.model_version}")
+                if stop != "STOP" or not response.text:
+                    raise Invalid(f"no usable output ({stop})")
+                answer = schema.model_validate_json(response.text)
+                trace["answer"] = answer.model_dump()
+                check(answer)
+                return answer
             except ValueError as e:  # Invalid, bad JSON and schema errors; API errors go up to the harness
                 error = trace["rejected"] = str(e)[:500]
             except Exception as e:
@@ -78,6 +103,6 @@ class Caller:
 
 
 def _loggable(block):
-    if block["type"] != "image":
+    if "inline_data" not in block:
         return block
-    return {"type": "image", "sha256": hashlib.sha256(block["source"]["data"].encode()).hexdigest()}
+    return {"image_sha256": hashlib.sha256(block["inline_data"]["data"]).hexdigest()}

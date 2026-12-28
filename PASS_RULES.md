@@ -1,7 +1,12 @@
-# Gate 0 pass rules, fixed before the first paid call
+# Gate 0 pass rules, fixed before the first counted call
 
 The numbers are the constants in `eval/score.py`; this page explains them.
 
+- **Model:** `gemini-3.8-flash` through the Gemini API, thinking level high, for every arm and every call. An answer from any
+  other model stops the runs. No tools, search or code execution. Changed from the Anthropic API on 28 Dec 2026, before any
+  real model call, because of billing. The pass numbers below did not change.
+- **Waiting is not a failure:** calls are spaced out (`--pace`), and HTTP 429 and 503 are retried with growing waits. If they
+  persist, the run is voided as an outage. Costs use the paid list price, even if the key is on the free tier.
 - **Runs:** Full 5, Baseline A 5, Baseline B 5, Tamper 1 3, Tamper 2 3, interleaved. Every run counts. A run voided by
   an API outage is kept, listed and repeated under a new id. A run stopped by the $25 cap counts as failed.
 - **Exact run:** both printed levels right in 19 of 19 boxes, and 9 of 9 storms right at the whole percent the issuer's

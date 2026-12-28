@@ -1,7 +1,9 @@
 """A scripted stand-in for the model, so the whole harness can run for free on the toy contract."""
-from contextlib import contextmanager
 from types import SimpleNamespace
 
+from google.genai.types import FinishReason
+
+from trigger_trial import llm
 from trigger_trial.pipeline import DirectAnswer
 from trigger_trial.spec import Box, Point, Repair, Rule, Spec
 
@@ -28,26 +30,25 @@ def toy_spec(cp1=(950, 960, 940)):
 
 
 class FakeClient:
-    """Exposes messages.stream like the SDK and keeps every request for inspection."""
+    """Exposes models.generate_content like the SDK and keeps every request for inspection."""
 
     def __init__(self, arm="full"):
-        self.arm, self.requests, self.messages = arm, [], self
+        self.arm, self.requests, self.models = arm, [], self
         self.repairs = iter([("box_edge", "outside"), ("combine_boxes", "highest_box"), ("level_one_test", "below")])
 
     def _answer(self, schema):
-        if schema is Spec:
-            second_reader = sum(r["output_format"] is Spec for r in self.requests) == 2
+        if schema == "Spec":
+            second_reader = sum(r["config"]["response_json_schema"]["title"] == "Spec" for r in self.requests) == 2
             cp1 = {"tamper1": (950, 935, 940), "tamper2": (950, 960, 930)}.get(self.arm, (950, 960, 940))
             return toy_spec((*cp1[:2], cp1[2] - 5) if second_reader and self.arm == "full" else cp1)
-        if schema is Repair:
+        if schema == "Repair":
             target, value = next(self.repairs)
             return Repair(action="change_convention", target=target, new_value=value, basis="silent", quote=RATE, reasoning="scripted")
         return DirectAnswer(boxes=[{"number": n, "min_cp1": c, "min_cp2": 900} for n, c in ((1, 950), (2, 960), (3, 940))],
                             storms=[{"storm": s, "payout_pct": p} for s, p in (("S1", 97), ("S2", 0), ("S3", 65))], verdict="confirmed")
 
-    @contextmanager
-    def stream(self, **request):
+    def generate_content(self, **request):
         self.requests.append(request)
-        message = SimpleNamespace(parsed_output=self._answer(request["output_format"]), stop_reason="end_turn",
-                                  usage=SimpleNamespace(input_tokens=0, output_tokens=0))
-        yield SimpleNamespace(get_final_message=lambda: message)
+        text = self._answer(request["config"]["response_json_schema"]["title"]).model_dump_json()
+        return SimpleNamespace(text=text, model_version=llm.MODEL, candidates=[SimpleNamespace(finish_reason=FinishReason.STOP)],
+                               usage_metadata=SimpleNamespace(prompt_token_count=0, candidates_token_count=0, thoughts_token_count=0))

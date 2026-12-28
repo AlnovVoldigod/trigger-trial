@@ -26,9 +26,9 @@ def propose(call, clauses, spec, other, open_items, results, mismatched, tried):
         "storms_matching": {s: r for s, r in results.items() if s not in mismatched},
         "changes_already_tried_without_a_match": [list(t) for t in tried],
     }
-    content = [{"type": "text", "text": f"Clause excerpts:\n\n{clauses}"},
-               {"type": "text", "text": f"Conventions and options:\n{CONVENTION_TEXT}"},
-               {"type": "text", "text": "Current rule and its computed results:\n" + json.dumps(state, indent=1)}]
+    content = [{"text": f"Clause excerpts:\n\n{clauses}"},
+               {"text": f"Conventions and options:\n{CONVENTION_TEXT}"},
+               {"text": "Current rule and its computed results:\n" + json.dumps(state, indent=1)}]
     fixed = []
 
     def check(repair):

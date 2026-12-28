@@ -6,6 +6,7 @@ python eval/run_gate0.py            the counted runs (paid); run again to contin
 """
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -38,6 +39,7 @@ def main():
     args = argparse.ArgumentParser()
     args.add_argument("--fake", action="store_true")
     args.add_argument("--smoke", action="store_true")
+    args.add_argument("--pace", type=float, default=12, help="least seconds between two call starts")
     args = args.parse_args()
     git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     commit, changed = git("rev-parse", "HEAD"), git("status", "--porcelain", "--", ".", ":!traces", ":!sealed/state")
@@ -56,8 +58,10 @@ def main():
         from eval.fake_model import FakeClient
         name, make = "toy", FakeClient
     else:
-        import anthropic
-        shared = anthropic.Anthropic(max_retries=5)
+        if not os.environ.get("GEMINI_API_KEY"):
+            sys.exit("set GEMINI_API_KEY in this terminal first")
+        llm.PACE_SECONDS = args.pace
+        shared = llm.client()
         name, make = "jamaica_2024", lambda arm: shared
     if args.smoke:
         contract = pipeline.load_contract(name)
@@ -87,7 +91,7 @@ def main():
             except llm.BudgetExceeded as e:
                 result = {"run_id": run_id, "status": pipeline.ABSTAIN, "failure": f"budget: {e}"}
             except Exception as e:
-                if not type(e).__module__.startswith("anthropic"):
+                if not type(e).__module__.startswith(("google.", "httpx", "httpcore")):
                     raise
                 result = {"run_id": run_id, "status": "API_ERROR", "failure": f"{type(e).__name__}: {e}"[:300]}
             result["seconds"] = round(time.time() - start, 1)

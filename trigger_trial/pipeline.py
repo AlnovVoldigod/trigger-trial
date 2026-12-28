@@ -1,5 +1,4 @@
 """Connects readers, replay, oracle and repair. Never opens sealed/: it can only ask the oracle process."""
-import base64
 import json
 import os
 import subprocess
@@ -50,7 +49,7 @@ def load_contract(name, variant="original"):
     ids = json.loads((folder / "storms.json").read_text())
     images = sorted((ROOT / "private" / name / variant).glob("map*.jpeg"))
     return {"clauses": (folder / "clauses.md").read_text(encoding="utf8"),
-            "images": [base64.standard_b64encode(p.read_bytes()).decode() for p in images],
+            "images": [p.read_bytes() for p in images],
             "storms": {alias: tracks[sid]["points"] for alias, sid in ids.items()}}
 
 
@@ -142,7 +141,7 @@ def baseline_single_prompt(call, contract, run_id):
     guard.require()
     tracks = {s: nearby(p) for s, p in contract["storms"].items()}
     content = reader.document(contract["clauses"], contract["images"]) + [
-        {"type": "text", "text": BASELINE_TASK + json.dumps(tracks)}]
+        {"text": BASELINE_TASK + json.dumps(tracks)}]
     try:
         answer = call("single_prompt", BASELINE_SYSTEM, content, DirectAnswer)
     except Invalid as e:

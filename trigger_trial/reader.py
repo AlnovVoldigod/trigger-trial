@@ -41,15 +41,14 @@ min_cp1 and min_cp2."""
 
 
 def document(clauses, images):
-    blocks = [{"type": "text", "text": f"Clause excerpts:\n\n{clauses}"}]
+    blocks = [{"text": f"Clause excerpts:\n\n{clauses}"}]
     for i, data in enumerate(images, 1):
-        blocks += [{"type": "text", "text": f"Map {i}"},
-                   {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": data}}]
+        blocks += [{"text": f"Map {i}"}, {"inline_data": {"mime_type": "image/jpeg", "data": data}}]
     return blocks
 
 
 def read(call, clauses, images, role="reader_a"):
-    return call(role, SYSTEM, document(clauses, images) + [{"type": "text", "text": TASK}], Spec,
+    return call(role, SYSTEM, document(clauses, images) + [{"text": TASK}], Spec,
                 check=lambda spec: validate(spec, clauses))
 
 

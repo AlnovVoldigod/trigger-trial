@@ -138,7 +138,7 @@ Every number here is computed by `eval/score.py` from `{batch.relative_to(ROOT).
 
 ## Comparison
 
-{table(["Arm", "Exact runs", "Wrong shown as confirmed", "Cost, USD"],
+{table(["Arm", "Exact runs", "Wrong shown as confirmed", "Cost at paid list price, USD"],
        [[label, f"{exact[a]}/{RUNS[a]}", sum(s['silent_wrong'] for _, s in arms[a]), f"{cost[a]:.2f}"] for a, label in
         (("full", "Full: two readers, replay, oracle, repair"), ("baseline_a", "A: one prompt, no replay, no oracle"),
          ("baseline_b", "B: one reader, replay, oracle, repair"))])}
@@ -177,7 +177,7 @@ Tamper 1 alters a threshold that decides a storm. Tamper 2 alters one that no st
 - The builder had read earlier research naming a likely repair. No prompt mentions it; the schema lists it as one option among {sum(map(len, CONVENTIONS.values()))} across {len(CONVENTIONS)} conventions.
 - Isolation is by process under one user account, not by machine.
 - The separate Event Calculation Agent Agreement and the issuer's data file are not public and were not used.
-- Built with Claude Code. Libraries: anthropic, pydantic, pymupdf (AGPL, input preparation only), pytest. Data: NOAA HURDAT2, public domain.
+- Built with Claude Code. Libraries: google-genai, pydantic, pymupdf (AGPL, input preparation only), pytest. Data: NOAA HURDAT2, public domain.
 """
     if contract == "toy":
         print(text)

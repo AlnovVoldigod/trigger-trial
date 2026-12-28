@@ -80,15 +80,17 @@ from eval.fake_model import FakeClient
 guard.install()
 d, c = Path(tempfile.mkdtemp()), FakeClient()
 r = pipeline.run(llm.Caller(c, d, d / "ledger.jsonl"), pipeline.load_contract("toy"), "fake_" + uuid.uuid4().hex, "toy")
-print(json.dumps({"status": r["status"], "requests": [{k: v if k in ("system", "messages") else str(v) for k, v in q.items()} for q in c.requests]}))
+print(json.dumps({"status": r["status"], "requests": c.requests}))
 """
     p = subprocess.run([sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True)
     out = json.loads(p.stdout)
     assert out["status"].startswith("MATCH") and len(out["requests"]) == 4  # two readers, two repairs
     for q in out["requests"]:
-        assert set(q) == {"model", "max_tokens", "system", "thinking", "output_config", "output_format", "messages"}
-        assert not re.search(r"sealed/|outcomes\.json|expected", json.dumps(q["messages"]))
-    reader_a, reader_b = (json.dumps(q["messages"]) for q in out["requests"][:2])
+        assert set(q) == {"model", "contents", "config"}
+        assert set(q["config"]) == {"system_instruction", "max_output_tokens", "thinking_config", "response_mime_type",
+                                    "response_json_schema", "automatic_continuation"}
+        assert not re.search(r"sealed/|outcomes\.json|expected", json.dumps(q["contents"]))
+    reader_a, reader_b = (json.dumps(q["contents"]) for q in out["requests"][:2])
     assert reader_a == reader_b and "S1" not in reader_a
 
 
