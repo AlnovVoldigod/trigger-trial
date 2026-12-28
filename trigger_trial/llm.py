@@ -10,10 +10,10 @@ from pathlib import Path
 from . import guard
 from .spec import Invalid
 
-MODEL = "gemini-3.8-flash"  # every arm uses this one model; PASS_RULES.md must name the same one
+MODEL = "gemini-helium"  # every arm uses this one model; PASS_RULES.md must name the same one
 EFFORT = "high"
-MAX_TOKENS = 65536  # the model's own limit; thinking counts towards it
-USD_PER_INPUT_TOKEN, USD_PER_OUTPUT_TOKEN = 0.75 / 1e6, 3.75 / 1e6  # paid list price until 31 Dec 2026; doubles after
+MAX_TOKENS = 65536  # the default per request; thinking counts towards it
+USD_PER_INPUT_TOKEN, USD_PER_OUTPUT_TOKEN = 1.50 / 1e6, 7.50 / 1e6  # paid list price, Standard tier, read 28 Dec 2026
 PACE_SECONDS = 0  # least time between two call starts, set by run_gate0.py --pace
 BUDGET_USD = 25.0
 WORST_CALL_USD = MAX_TOKENS * USD_PER_OUTPUT_TOKEN + 20000 * USD_PER_INPUT_TOKEN
