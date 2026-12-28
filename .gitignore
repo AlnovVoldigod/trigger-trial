@@ -3,5 +3,5 @@ private/
 __pycache__/
 .pytest_cache/
 .venv/
-traces/fake_*
-sealed/state/fake_*
+traces/
+sealed/state/
