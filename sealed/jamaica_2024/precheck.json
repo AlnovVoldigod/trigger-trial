@@ -1,0 +1,9 @@
+{
+ "literal_reading_mismatched": 1,
+ "single_changes": 11,
+ "single_changes_that_match": 2,
+ "tamper1_readings_that_match": 0,
+ "tested_levels": 5,
+ "levels": 38,
+ "tamper2_level_is_tested": false
+}
