@@ -1,0 +1,12 @@
+{"decimals": 0,
+ "note": "Modelled: issuer's table, prospectus pages II-15 and II-16 (Tables 14 and 15, TCR column). Actual: published payout. The 1944 and 1951 storms in Table 14 use private data and are left out.",
+ "storms": {
+  "S1": {"pct": 0, "kind": "modelled", "source": "Table 15"},
+  "S2": {"pct": 92, "kind": "modelled", "source": "Tables 14 and 15"},
+  "S3": {"pct": 100, "kind": "actual", "source": "https://www.insurancejournal.com/news/international/2025/11/07/846866.htm"},
+  "S4": {"pct": 0, "kind": "modelled", "source": "Table 15"},
+  "S5": {"pct": 69, "kind": "modelled", "source": "Table 14"},
+  "S6": {"pct": 0, "kind": "actual", "source": "https://www.insurancejournal.com/news/international/2024/07/16/784134.htm"},
+  "S7": {"pct": 0, "kind": "modelled", "source": "Table 15"},
+  "S8": {"pct": 100, "kind": "modelled", "source": "Tables 14 and 15"},
+  "S9": {"pct": 0, "kind": "modelled", "source": "Table 15"}}}
