@@ -1,6 +1,6 @@
 # Trigger Trial
 
-**Live demo:** <https://trigger-trial.vercel.app> · **Run it yourself:** [three commands, no key, no cost](#try-it-no-key-no-cost)
+**Live demo:** <https://trigger-trial.vercel.app> · **Run it yourself:** [no key, no cost](#try-it-no-key-no-cost)
 
 Trigger Trial turns the payout clause of a catastrophe bond into code, replays recorded hurricanes through it, and asks a
 sealed checker whether the payouts match the issuer's table. When they match, it says how little that proves: for Jamaica's
