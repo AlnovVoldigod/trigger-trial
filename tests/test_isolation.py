@@ -31,8 +31,11 @@ def test_guarded_process_cannot_reach_sealed_files():
         "__import__('os').rename(S,'x.json')", "__import__('os').system('type '+S)", "__import__('os').chdir('sealed')",
         "__import__('subprocess').run(['cmd','/c','type',S])", "__import__('subprocess').run([sys.executable,'-c','1'])",
         "__import__('trigger_trial.sealed_oracle').sealed_oracle.main('toy','fake_x')",
-        "__import__('eval.precheck').precheck.read_key('sealed/toy/thresholds_human.csv')"]
-    code = ("import sys\nfrom trigger_trial import guard\nguard.install()\nS='sealed/toy/outcomes.json'\n"
+        "__import__('eval.precheck').precheck.read_key('sealed/toy/thresholds_human.csv')",
+        "__import__('subprocess').run(pipeline.oracle_command() + ['toy', 'x'], executable='another program')"]
+    if sys.platform == "win32":
+        attempts.append(r"open('\\\\?\\' + __import__('os').path.abspath(S))")
+    code = ("import sys\nfrom trigger_trial import guard, pipeline\nguard.install()\nS='sealed/toy/outcomes.json'\n"
             "for a in sys.stdin.read().splitlines():\n"
             "    try: eval(a); print('REACHED', a)\n    except PermissionError: print('blocked')\n")
     p = subprocess.run([sys.executable, "-c", code], input="\n".join(attempts), cwd=ROOT, capture_output=True, text=True)
