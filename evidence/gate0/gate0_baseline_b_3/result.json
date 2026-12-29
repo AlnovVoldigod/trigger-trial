@@ -1,0 +1,10 @@
+{
+ "run_id": "gate0_baseline_b_3",
+ "status": "API_ERROR",
+ "failure": "ClientError: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.go",
+ "seconds": 877.0,
+ "arm": "baseline_b",
+ "commit": "0271b370cb3e309c05f262b33bfa0d4aea83ad0f",
+ "model": "gemini-helium",
+ "effort": "high"
+}

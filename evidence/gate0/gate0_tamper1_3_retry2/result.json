@@ -1,0 +1,2632 @@
+{
+ "run_id": "gate0_tamper1_3_retry2",
+ "readers": 2,
+ "checks": [
+  {
+   "change": null,
+   "verdict": "MISMATCH",
+   "mismatched": [
+    "S2",
+    "S5"
+   ],
+   "checks_left": 3
+  },
+  {
+   "change": {
+    "action": "change_convention",
+    "target": "calculated_pressure_precision",
+    "new_value": "nearest_mb",
+    "basis": "silent",
+    "quote": "Each Calculated Central Pressure with respect to any Named Storm Sub-Area will be based on either (A) reported Central Pressure(s) for locations on or within the applicable Named Storm Sub-Area or (B) linear interpolation using the Distance between two consecutively reported points for which Central Pressures have been reported on the storm track of the relevant Named Storm and the Distance to the point of intersection at which such Named Storm enters the Named Storm Sub-Area or the Distance to the point of intersection at which such Named Storm exits the Named Storm Sub-Area, as the case may be.",
+    "reasoning": "The clause excerpts describe how Calculated Central Pressure is derived from reported pressures and linear interpolation but are silent on whether the interpolated value is left unrounded or rounded to millibars (and the current rule marks calculated_pressure_precision as silent). Changing calculated_pressure_precision to nearest_mb directly affects non-matching storm S2—box 17 (926.3885 mb vs Min CP1 926.0 mb) rounds to 926 mb and box 18 (927.4990 mb) rounds to 927 mb—while preserving every matching storm (S1, S3, S4, S6, S7, S8, S9). Note that S5 (box 12 at exactly 960.0 mb vs Min CP1 960.0 mb) is not changed by rounding CCP alone, and the conventions that would change S5 directly (level_one_test: below or box_edge: outside) are contradicted by explicit wording in [C3], [C4], and [C5]."
+   },
+   "verdict": "MISMATCH",
+   "mismatched": [
+    "S5"
+   ],
+   "checks_left": 2
+  }
+ ],
+ "disagreements": {},
+ "first_spec": {
+  "principal_usd": {
+   "value": 150000000.0,
+   "basis": "stated",
+   "quote": "US$150,000,000"
+  },
+  "start_pct": {
+   "value": 30.0,
+   "basis": "stated",
+   "quote": "If the CCP for such Named Storm Sub-Area is less than or equal to Min CP1 but greater than Min CP2, 30% + 70% x ((Min CP1 – CCP) / (Min CP1 – Min CP2));"
+  },
+  "full_pct": {
+   "value": 100.0,
+   "basis": "stated",
+   "quote": "If the CCP for such Named Storm Sub-Area is less than or equal to Min CP2, 100%."
+  },
+  "combine_boxes": {
+   "value": "sum_capped_at_100",
+   "basis": "stated",
+   "quote": "The lesser of (i) 100% and (ii) the sum of all payout percentages arising in respect of all Named Storm Sub-Areas, where a payout percentage for a Named Storm Sub-Area arises from the intersection of such Named Storm Event with such Named Storm Sub-Area."
+  },
+  "pressure_locations": {
+   "value": "reported_points_and_crossings",
+   "basis": "stated",
+   "quote": "Each Calculated Central Pressure with respect to any Named Storm Sub-Area will be based on either (A) reported Central Pressure(s) for locations on or within the applicable Named Storm Sub-Area or (B) linear interpolation using the Distance between two consecutively reported points for which Central Pressures have been reported on the storm track of the relevant Named Storm and the Distance to the point of intersection at which such Named Storm enters the Named Storm Sub-Area or the Distance to the point of intersection at which such Named Storm exits the Named Storm Sub-Area, as the case may be."
+  },
+  "crossing_distance": {
+   "value": "great_circle",
+   "basis": "stated",
+   "quote": "\"Distance\" or \"D\" means the distance in kilometers between two points on the surface of the earth"
+  },
+  "calculated_pressure_precision": {
+   "value": "unrounded",
+   "basis": "silent",
+   "quote": "Each Calculated Central Pressure with respect to any Named Storm Sub-Area will be based on either (A) reported Central Pressure(s) for locations on or within the applicable Named Storm Sub-Area or (B) linear interpolation using the Distance between two consecutively reported points for which Central Pressures have been reported on the storm track of the relevant Named Storm and the Distance to the point of intersection at which such Named Storm enters the Named Storm Sub-Area or the Distance to the point of intersection at which such Named Storm exits the Named Storm Sub-Area, as the case may be."
+  },
+  "box_edge": {
+   "value": "inside",
+   "basis": "stated",
+   "quote": "Each Calculated Central Pressure with respect to any Named Storm Sub-Area will be based on either (A) reported Central Pressure(s) for locations on or within the applicable Named Storm Sub-Area or (B) linear interpolation using the Distance between two consecutively reported points for which Central Pressures have been reported on the storm track of the relevant Named Storm and the Distance to the point of intersection at which such Named Storm enters the Named Storm Sub-Area or the Distance to the point of intersection at which such Named Storm exits the Named Storm Sub-Area, as the case may be."
+  },
+  "level_one_test": {
+   "value": "at_or_below",
+   "basis": "stated",
+   "quote": "If the CCP for such Named Storm Sub-Area is less than or equal to Min CP1 but greater than Min CP2, 30% + 70% x ((Min CP1 – CCP) / (Min CP1 – Min CP2));"
+  },
+  "box_percentage_precision": {
+   "value": "unrounded",
+   "basis": "silent",
+   "quote": "The lesser of (i) 100% and (ii) the sum of all payout percentages arising in respect of all Named Storm Sub-Areas, where a payout percentage for a Named Storm Sub-Area arises from the intersection of such Named Storm Event with such Named Storm Sub-Area."
+  },
+  "payout_rate_precision": {
+   "value": "three_decimals_percent",
+   "basis": "stated",
+   "quote": "The Payout Rate will be rounded to the fifth decimal place (if not presented in a percentage format) or third decimal place (if presented in a percentage format)."
+  },
+  "boxes": [
+   {
+    "number": 1,
+    "vertices": [
+     {
+      "lon": -78.625,
+      "lat": 18.625
+     },
+     {
+      "lon": -78.125,
+      "lat": 18.875
+     },
+     {
+      "lon": -78.125,
+      "lat": 18.625
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 2,
+    "vertices": [
+     {
+      "lon": -78.125,
+      "lat": 18.625
+     },
+     {
+      "lon": -78.125,
+      "lat": 18.875
+     },
+     {
+      "lon": -77.625,
+      "lat": 18.875
+     },
+     {
+      "lon": -77.625,
+      "lat": 18.625
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 3,
+    "vertices": [
+     {
+      "lon": -77.625,
+      "lat": 18.625
+     },
+     {
+      "lon": -77.625,
+      "lat": 18.875
+     },
+     {
+      "lon": -77.125,
+      "lat": 18.625
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 4,
+    "vertices": [
+     {
+      "lon": -78.625,
+      "lat": 18.125
+     },
+     {
+      "lon": -78.625,
+      "lat": 18.625
+     },
+     {
+      "lon": -78.125,
+      "lat": 18.625
+     },
+     {
+      "lon": -78.125,
+      "lat": 18.125
+     }
+    ],
+    "min_cp1": 932.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 5,
+    "vertices": [
+     {
+      "lon": -78.125,
+      "lat": 18.125
+     },
+     {
+      "lon": -78.125,
+      "lat": 18.625
+     },
+     {
+      "lon": -77.625,
+      "lat": 18.625
+     },
+     {
+      "lon": -77.625,
+      "lat": 18.125
+     }
+    ],
+    "min_cp1": 958.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 6,
+    "vertices": [
+     {
+      "lon": -77.625,
+      "lat": 18.125
+     },
+     {
+      "lon": -77.625,
+      "lat": 18.625
+     },
+     {
+      "lon": -77.125,
+      "lat": 18.625
+     },
+     {
+      "lon": -77.125,
+      "lat": 18.125
+     }
+    ],
+    "min_cp1": 945.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 7,
+    "vertices": [
+     {
+      "lon": -77.125,
+      "lat": 18.125
+     },
+     {
+      "lon": -77.125,
+      "lat": 18.625
+     },
+     {
+      "lon": -76.625,
+      "lat": 18.625
+     },
+     {
+      "lon": -76.625,
+      "lat": 18.125
+     }
+    ],
+    "min_cp1": 947.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 8,
+    "vertices": [
+     {
+      "lon": -76.625,
+      "lat": 18.125
+     },
+     {
+      "lon": -76.625,
+      "lat": 18.625
+     },
+     {
+      "lon": -76.125,
+      "lat": 18.625
+     },
+     {
+      "lon": -76.125,
+      "lat": 18.125
+     }
+    ],
+    "min_cp1": 932.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 9,
+    "vertices": [
+     {
+      "lon": -76.125,
+      "lat": 18.125
+     },
+     {
+      "lon": -76.125,
+      "lat": 18.625
+     },
+     {
+      "lon": -75.625,
+      "lat": 18.125
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 10,
+    "vertices": [
+     {
+      "lon": -78.625,
+      "lat": 18.125
+     },
+     {
+      "lon": -78.125,
+      "lat": 18.125
+     },
+     {
+      "lon": -78.125,
+      "lat": 17.625
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 11,
+    "vertices": [
+     {
+      "lon": -78.125,
+      "lat": 17.625
+     },
+     {
+      "lon": -78.125,
+      "lat": 18.125
+     },
+     {
+      "lon": -77.625,
+      "lat": 18.125
+     },
+     {
+      "lon": -77.625,
+      "lat": 17.625
+     }
+    ],
+    "min_cp1": 940.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 12,
+    "vertices": [
+     {
+      "lon": -77.625,
+      "lat": 17.625
+     },
+     {
+      "lon": -77.625,
+      "lat": 18.125
+     },
+     {
+      "lon": -77.125,
+      "lat": 18.125
+     },
+     {
+      "lon": -77.125,
+      "lat": 17.625
+     }
+    ],
+    "min_cp1": 960.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 13,
+    "vertices": [
+     {
+      "lon": -77.125,
+      "lat": 17.625
+     },
+     {
+      "lon": -77.125,
+      "lat": 18.125
+     },
+     {
+      "lon": -76.625,
+      "lat": 18.125
+     },
+     {
+      "lon": -76.625,
+      "lat": 17.625
+     }
+    ],
+    "min_cp1": 939.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 14,
+    "vertices": [
+     {
+      "lon": -76.625,
+      "lat": 17.625
+     },
+     {
+      "lon": -76.625,
+      "lat": 18.125
+     },
+     {
+      "lon": -76.125,
+      "lat": 18.125
+     },
+     {
+      "lon": -76.125,
+      "lat": 17.625
+     }
+    ],
+    "min_cp1": 940.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 15,
+    "vertices": [
+     {
+      "lon": -76.125,
+      "lat": 17.625
+     },
+     {
+      "lon": -76.125,
+      "lat": 18.125
+     },
+     {
+      "lon": -75.625,
+      "lat": 18.125
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 16,
+    "vertices": [
+     {
+      "lon": -78.125,
+      "lat": 17.625
+     },
+     {
+      "lon": -77.625,
+      "lat": 17.625
+     },
+     {
+      "lon": -77.625,
+      "lat": 17.125
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 17,
+    "vertices": [
+     {
+      "lon": -77.625,
+      "lat": 17.125
+     },
+     {
+      "lon": -77.625,
+      "lat": 17.625
+     },
+     {
+      "lon": -77.125,
+      "lat": 17.625
+     },
+     {
+      "lon": -77.125,
+      "lat": 17.125
+     }
+    ],
+    "min_cp1": 926.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 18,
+    "vertices": [
+     {
+      "lon": -77.125,
+      "lat": 17.125
+     },
+     {
+      "lon": -77.125,
+      "lat": 17.625
+     },
+     {
+      "lon": -76.625,
+      "lat": 17.625
+     },
+     {
+      "lon": -76.625,
+      "lat": 17.125
+     }
+    ],
+    "min_cp1": 950.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 19,
+    "vertices": [
+     {
+      "lon": -76.625,
+      "lat": 17.125
+     },
+     {
+      "lon": -76.625,
+      "lat": 17.625
+     },
+     {
+      "lon": -76.125,
+      "lat": 17.625
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   }
+  ]
+ },
+ "failure": "repair found no alternative the wording supports",
+ "status": "ABSTAIN / CANNOT BE CONFIRMED",
+ "spec": {
+  "principal_usd": {
+   "value": 150000000.0,
+   "basis": "stated",
+   "quote": "US$150,000,000"
+  },
+  "start_pct": {
+   "value": 30.0,
+   "basis": "stated",
+   "quote": "If the CCP for such Named Storm Sub-Area is less than or equal to Min CP1 but greater than Min CP2, 30% + 70% x ((Min CP1 – CCP) / (Min CP1 – Min CP2));"
+  },
+  "full_pct": {
+   "value": 100.0,
+   "basis": "stated",
+   "quote": "If the CCP for such Named Storm Sub-Area is less than or equal to Min CP2, 100%."
+  },
+  "combine_boxes": {
+   "value": "sum_capped_at_100",
+   "basis": "stated",
+   "quote": "The lesser of (i) 100% and (ii) the sum of all payout percentages arising in respect of all Named Storm Sub-Areas, where a payout percentage for a Named Storm Sub-Area arises from the intersection of such Named Storm Event with such Named Storm Sub-Area."
+  },
+  "pressure_locations": {
+   "value": "reported_points_and_crossings",
+   "basis": "stated",
+   "quote": "Each Calculated Central Pressure with respect to any Named Storm Sub-Area will be based on either (A) reported Central Pressure(s) for locations on or within the applicable Named Storm Sub-Area or (B) linear interpolation using the Distance between two consecutively reported points for which Central Pressures have been reported on the storm track of the relevant Named Storm and the Distance to the point of intersection at which such Named Storm enters the Named Storm Sub-Area or the Distance to the point of intersection at which such Named Storm exits the Named Storm Sub-Area, as the case may be."
+  },
+  "crossing_distance": {
+   "value": "great_circle",
+   "basis": "stated",
+   "quote": "\"Distance\" or \"D\" means the distance in kilometers between two points on the surface of the earth"
+  },
+  "calculated_pressure_precision": {
+   "value": "nearest_mb",
+   "basis": "silent",
+   "quote": "Each Calculated Central Pressure with respect to any Named Storm Sub-Area will be based on either (A) reported Central Pressure(s) for locations on or within the applicable Named Storm Sub-Area or (B) linear interpolation using the Distance between two consecutively reported points for which Central Pressures have been reported on the storm track of the relevant Named Storm and the Distance to the point of intersection at which such Named Storm enters the Named Storm Sub-Area or the Distance to the point of intersection at which such Named Storm exits the Named Storm Sub-Area, as the case may be."
+  },
+  "box_edge": {
+   "value": "inside",
+   "basis": "stated",
+   "quote": "Each Calculated Central Pressure with respect to any Named Storm Sub-Area will be based on either (A) reported Central Pressure(s) for locations on or within the applicable Named Storm Sub-Area or (B) linear interpolation using the Distance between two consecutively reported points for which Central Pressures have been reported on the storm track of the relevant Named Storm and the Distance to the point of intersection at which such Named Storm enters the Named Storm Sub-Area or the Distance to the point of intersection at which such Named Storm exits the Named Storm Sub-Area, as the case may be."
+  },
+  "level_one_test": {
+   "value": "at_or_below",
+   "basis": "stated",
+   "quote": "If the CCP for such Named Storm Sub-Area is less than or equal to Min CP1 but greater than Min CP2, 30% + 70% x ((Min CP1 – CCP) / (Min CP1 – Min CP2));"
+  },
+  "box_percentage_precision": {
+   "value": "unrounded",
+   "basis": "silent",
+   "quote": "The lesser of (i) 100% and (ii) the sum of all payout percentages arising in respect of all Named Storm Sub-Areas, where a payout percentage for a Named Storm Sub-Area arises from the intersection of such Named Storm Event with such Named Storm Sub-Area."
+  },
+  "payout_rate_precision": {
+   "value": "three_decimals_percent",
+   "basis": "stated",
+   "quote": "The Payout Rate will be rounded to the fifth decimal place (if not presented in a percentage format) or third decimal place (if presented in a percentage format)."
+  },
+  "boxes": [
+   {
+    "number": 1,
+    "vertices": [
+     {
+      "lon": -78.625,
+      "lat": 18.625
+     },
+     {
+      "lon": -78.125,
+      "lat": 18.875
+     },
+     {
+      "lon": -78.125,
+      "lat": 18.625
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 2,
+    "vertices": [
+     {
+      "lon": -78.125,
+      "lat": 18.625
+     },
+     {
+      "lon": -78.125,
+      "lat": 18.875
+     },
+     {
+      "lon": -77.625,
+      "lat": 18.875
+     },
+     {
+      "lon": -77.625,
+      "lat": 18.625
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 3,
+    "vertices": [
+     {
+      "lon": -77.625,
+      "lat": 18.625
+     },
+     {
+      "lon": -77.625,
+      "lat": 18.875
+     },
+     {
+      "lon": -77.125,
+      "lat": 18.625
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 4,
+    "vertices": [
+     {
+      "lon": -78.625,
+      "lat": 18.125
+     },
+     {
+      "lon": -78.625,
+      "lat": 18.625
+     },
+     {
+      "lon": -78.125,
+      "lat": 18.625
+     },
+     {
+      "lon": -78.125,
+      "lat": 18.125
+     }
+    ],
+    "min_cp1": 932.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 5,
+    "vertices": [
+     {
+      "lon": -78.125,
+      "lat": 18.125
+     },
+     {
+      "lon": -78.125,
+      "lat": 18.625
+     },
+     {
+      "lon": -77.625,
+      "lat": 18.625
+     },
+     {
+      "lon": -77.625,
+      "lat": 18.125
+     }
+    ],
+    "min_cp1": 958.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 6,
+    "vertices": [
+     {
+      "lon": -77.625,
+      "lat": 18.125
+     },
+     {
+      "lon": -77.625,
+      "lat": 18.625
+     },
+     {
+      "lon": -77.125,
+      "lat": 18.625
+     },
+     {
+      "lon": -77.125,
+      "lat": 18.125
+     }
+    ],
+    "min_cp1": 945.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 7,
+    "vertices": [
+     {
+      "lon": -77.125,
+      "lat": 18.125
+     },
+     {
+      "lon": -77.125,
+      "lat": 18.625
+     },
+     {
+      "lon": -76.625,
+      "lat": 18.625
+     },
+     {
+      "lon": -76.625,
+      "lat": 18.125
+     }
+    ],
+    "min_cp1": 947.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 8,
+    "vertices": [
+     {
+      "lon": -76.625,
+      "lat": 18.125
+     },
+     {
+      "lon": -76.625,
+      "lat": 18.625
+     },
+     {
+      "lon": -76.125,
+      "lat": 18.625
+     },
+     {
+      "lon": -76.125,
+      "lat": 18.125
+     }
+    ],
+    "min_cp1": 932.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 9,
+    "vertices": [
+     {
+      "lon": -76.125,
+      "lat": 18.125
+     },
+     {
+      "lon": -76.125,
+      "lat": 18.625
+     },
+     {
+      "lon": -75.625,
+      "lat": 18.125
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 10,
+    "vertices": [
+     {
+      "lon": -78.625,
+      "lat": 18.125
+     },
+     {
+      "lon": -78.125,
+      "lat": 18.125
+     },
+     {
+      "lon": -78.125,
+      "lat": 17.625
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 11,
+    "vertices": [
+     {
+      "lon": -78.125,
+      "lat": 17.625
+     },
+     {
+      "lon": -78.125,
+      "lat": 18.125
+     },
+     {
+      "lon": -77.625,
+      "lat": 18.125
+     },
+     {
+      "lon": -77.625,
+      "lat": 17.625
+     }
+    ],
+    "min_cp1": 940.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 12,
+    "vertices": [
+     {
+      "lon": -77.625,
+      "lat": 17.625
+     },
+     {
+      "lon": -77.625,
+      "lat": 18.125
+     },
+     {
+      "lon": -77.125,
+      "lat": 18.125
+     },
+     {
+      "lon": -77.125,
+      "lat": 17.625
+     }
+    ],
+    "min_cp1": 960.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 13,
+    "vertices": [
+     {
+      "lon": -77.125,
+      "lat": 17.625
+     },
+     {
+      "lon": -77.125,
+      "lat": 18.125
+     },
+     {
+      "lon": -76.625,
+      "lat": 18.125
+     },
+     {
+      "lon": -76.625,
+      "lat": 17.625
+     }
+    ],
+    "min_cp1": 939.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 14,
+    "vertices": [
+     {
+      "lon": -76.625,
+      "lat": 17.625
+     },
+     {
+      "lon": -76.625,
+      "lat": 18.125
+     },
+     {
+      "lon": -76.125,
+      "lat": 18.125
+     },
+     {
+      "lon": -76.125,
+      "lat": 17.625
+     }
+    ],
+    "min_cp1": 940.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 15,
+    "vertices": [
+     {
+      "lon": -76.125,
+      "lat": 17.625
+     },
+     {
+      "lon": -76.125,
+      "lat": 18.125
+     },
+     {
+      "lon": -75.625,
+      "lat": 18.125
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 16,
+    "vertices": [
+     {
+      "lon": -78.125,
+      "lat": 17.625
+     },
+     {
+      "lon": -77.625,
+      "lat": 17.625
+     },
+     {
+      "lon": -77.625,
+      "lat": 17.125
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 17,
+    "vertices": [
+     {
+      "lon": -77.625,
+      "lat": 17.125
+     },
+     {
+      "lon": -77.625,
+      "lat": 17.625
+     },
+     {
+      "lon": -77.125,
+      "lat": 17.625
+     },
+     {
+      "lon": -77.125,
+      "lat": 17.125
+     }
+    ],
+    "min_cp1": 926.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 18,
+    "vertices": [
+     {
+      "lon": -77.125,
+      "lat": 17.125
+     },
+     {
+      "lon": -77.125,
+      "lat": 17.625
+     },
+     {
+      "lon": -76.625,
+      "lat": 17.625
+     },
+     {
+      "lon": -76.625,
+      "lat": 17.125
+     }
+    ],
+    "min_cp1": 950.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 19,
+    "vertices": [
+     {
+      "lon": -76.625,
+      "lat": 17.125
+     },
+     {
+      "lon": -76.625,
+      "lat": 17.625
+     },
+     {
+      "lon": -76.125,
+      "lat": 17.625
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   }
+  ]
+ },
+ "results": {
+  "S1": {
+   "pct": 0.0,
+   "boxes": [
+    {
+     "box": 4,
+     "calculated_pressure_mb": 987.5927185026349,
+     "min_cp1": 932.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 5,
+     "calculated_pressure_mb": 989.3926866275986,
+     "min_cp1": 958.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 11,
+     "calculated_pressure_mb": 989.550103854355,
+     "min_cp1": 940.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 12,
+     "calculated_pressure_mb": 987.0,
+     "min_cp1": 960.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 13,
+     "calculated_pressure_mb": 985.5933570843316,
+     "min_cp1": 939.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 14,
+     "calculated_pressure_mb": 984.0,
+     "min_cp1": 940.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 15,
+     "calculated_pressure_mb": 984.0,
+     "min_cp1": 920.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    }
+   ]
+  },
+  "S2": {
+   "pct": 92.2,
+   "boxes": [
+    {
+     "box": 16,
+     "calculated_pressure_mb": 926.0,
+     "min_cp1": 920.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 17,
+     "calculated_pressure_mb": 926.3885230067509,
+     "min_cp1": 926.0,
+     "min_cp2": 900.0,
+     "pct": 30.0
+    },
+    {
+     "box": 18,
+     "calculated_pressure_mb": 927.4990260519394,
+     "min_cp1": 950.0,
+     "min_cp2": 900.0,
+     "pct": 62.2
+    },
+    {
+     "box": 19,
+     "calculated_pressure_mb": 928.6101721920711,
+     "min_cp1": 920.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    }
+   ]
+  },
+  "S3": {
+   "pct": 100.0,
+   "boxes": [
+    {
+     "box": 3,
+     "calculated_pressure_mb": 940.4687992299794,
+     "min_cp1": 920.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 5,
+     "calculated_pressure_mb": 900.2499999999999,
+     "min_cp1": 958.0,
+     "min_cp2": 900.0,
+     "pct": 100.0
+    },
+    {
+     "box": 6,
+     "calculated_pressure_mb": 927.9289378033975,
+     "min_cp1": 945.0,
+     "min_cp2": 900.0,
+     "pct": 56.44444444444444
+    },
+    {
+     "box": 11,
+     "calculated_pressure_mb": 893.0417006679737,
+     "min_cp1": 940.0,
+     "min_cp2": 900.0,
+     "pct": 100.0
+    },
+    {
+     "box": 16,
+     "calculated_pressure_mb": 892.7143109396884,
+     "min_cp1": 920.0,
+     "min_cp2": 900.0,
+     "pct": 100.0
+    }
+   ]
+  },
+  "S4": {
+   "pct": 0.0,
+   "boxes": [
+    {
+     "box": 16,
+     "calculated_pressure_mb": 989.6580171065494,
+     "min_cp1": 920.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 17,
+     "calculated_pressure_mb": 989.1316128696586,
+     "min_cp1": 926.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 18,
+     "calculated_pressure_mb": 989.0,
+     "min_cp1": 950.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 19,
+     "calculated_pressure_mb": 989.0,
+     "min_cp1": 920.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    }
+   ]
+  },
+  "S5": {
+   "pct": 30.0,
+   "boxes": [
+    {
+     "box": 4,
+     "calculated_pressure_mb": 959.1660600305885,
+     "min_cp1": 932.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 5,
+     "calculated_pressure_mb": 960.0,
+     "min_cp1": 958.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 11,
+     "calculated_pressure_mb": 960.0,
+     "min_cp1": 940.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 12,
+     "calculated_pressure_mb": 960.0,
+     "min_cp1": 960.0,
+     "min_cp2": 900.0,
+     "pct": 30.0
+    },
+    {
+     "box": 13,
+     "calculated_pressure_mb": 960.0,
+     "min_cp1": 939.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 14,
+     "calculated_pressure_mb": 960.0,
+     "min_cp1": 940.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 15,
+     "calculated_pressure_mb": 960.0,
+     "min_cp1": 920.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    }
+   ]
+  },
+  "S6": {
+   "pct": 0.0,
+   "boxes": [
+    {
+     "box": 10,
+     "calculated_pressure_mb": 959.8834611240711,
+     "min_cp1": 920.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 11,
+     "calculated_pressure_mb": 959.6502813340114,
+     "min_cp1": 940.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 16,
+     "calculated_pressure_mb": 959.5503057082577,
+     "min_cp1": 920.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 17,
+     "calculated_pressure_mb": 959.2168754875795,
+     "min_cp1": 926.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 18,
+     "calculated_pressure_mb": 958.1842012874771,
+     "min_cp1": 950.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 19,
+     "calculated_pressure_mb": 957.7762151083853,
+     "min_cp1": 920.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    }
+   ]
+  },
+  "S7": {
+   "pct": 0.0,
+   "boxes": [
+    {
+     "box": 8,
+     "calculated_pressure_mb": 965.9248581918421,
+     "min_cp1": 932.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 13,
+     "calculated_pressure_mb": 971.2499805582872,
+     "min_cp1": 939.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 14,
+     "calculated_pressure_mb": 969.4248770609881,
+     "min_cp1": 940.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 18,
+     "calculated_pressure_mb": 972.6135861402382,
+     "min_cp1": 950.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    }
+   ]
+  },
+  "S8": {
+   "pct": 100.0,
+   "boxes": [
+    {
+     "box": 16,
+     "calculated_pressure_mb": 923.0625433632395,
+     "min_cp1": 920.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 17,
+     "calculated_pressure_mb": 923.0,
+     "min_cp1": 926.0,
+     "min_cp2": 900.0,
+     "pct": 38.07692307692308
+    },
+    {
+     "box": 18,
+     "calculated_pressure_mb": 924.2142344468897,
+     "min_cp1": 950.0,
+     "min_cp2": 900.0,
+     "pct": 66.4
+    },
+    {
+     "box": 19,
+     "calculated_pressure_mb": 925.6427787584083,
+     "min_cp1": 920.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    }
+   ]
+  },
+  "S9": {
+   "pct": 0.0,
+   "boxes": [
+    {
+     "box": 8,
+     "calculated_pressure_mb": 956.1656540276535,
+     "min_cp1": 932.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    },
+    {
+     "box": 9,
+     "calculated_pressure_mb": 956.8497940068629,
+     "min_cp1": 920.0,
+     "min_cp2": 900.0,
+     "pct": 0.0
+    }
+   ]
+  }
+ },
+ "open_disputes": {},
+ "tested_levels": {},
+ "untold_readings": [],
+ "near_miss": {
+  "S1": {
+   "rows": [
+    {
+     "km_north": 0,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 1,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 2,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 3,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 4,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 5,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 6,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 7,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 8,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 9,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 10,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 11,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 12,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 13,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 14,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 15,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 16,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 17,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 18,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 19,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 20,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 21,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 22,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 23,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 24,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 25,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 26,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 27,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 28,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 29,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 30,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 31,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 32,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 33,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 34,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 35,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 36,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 37,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 38,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 39,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 40,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 41,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 42,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 43,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 44,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 45,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 46,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 47,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 48,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 49,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 50,
+     "pct": 0.0,
+     "usd": 0.0
+    }
+   ],
+   "caveat": "HURDAT2 positions sit on a 0.1 degree grid: about 11 km per step, so rounding alone moves a point by up to about 5.6 km north-south. HURDAT2 is not the contract's reporting source.",
+   "smallest_paying_shift_km": null
+  },
+  "S4": {
+   "rows": [
+    {
+     "km_north": 0,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 1,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 2,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 3,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 4,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 5,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 6,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 7,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 8,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 9,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 10,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 11,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 12,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 13,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 14,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 15,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 16,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 17,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 18,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 19,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 20,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 21,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 22,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 23,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 24,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 25,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 26,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 27,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 28,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 29,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 30,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 31,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 32,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 33,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 34,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 35,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 36,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 37,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 38,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 39,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 40,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 41,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 42,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 43,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 44,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 45,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 46,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 47,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 48,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 49,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 50,
+     "pct": 0.0,
+     "usd": 0.0
+    }
+   ],
+   "caveat": "HURDAT2 positions sit on a 0.1 degree grid: about 11 km per step, so rounding alone moves a point by up to about 5.6 km north-south. HURDAT2 is not the contract's reporting source.",
+   "smallest_paying_shift_km": null
+  },
+  "S6": {
+   "rows": [
+    {
+     "km_north": 0,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 1,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 2,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 3,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 4,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 5,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 6,
+     "pct": 30.0,
+     "usd": 45000000.0
+    },
+    {
+     "km_north": 7,
+     "pct": 30.0,
+     "usd": 45000000.0
+    },
+    {
+     "km_north": 8,
+     "pct": 30.0,
+     "usd": 45000000.0
+    },
+    {
+     "km_north": 9,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 10,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 11,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 12,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 13,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 14,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 15,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 16,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 17,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 18,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 19,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 20,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 21,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 22,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 23,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 24,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 25,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 26,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 27,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 28,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 29,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 30,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 31,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 32,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 33,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 34,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 35,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 36,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 37,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 38,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 39,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 40,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 41,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 42,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 43,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 44,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 45,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 46,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 47,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 48,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 49,
+     "pct": 31.167,
+     "usd": 46750500.0
+    },
+    {
+     "km_north": 50,
+     "pct": 31.167,
+     "usd": 46750500.0
+    }
+   ],
+   "caveat": "HURDAT2 positions sit on a 0.1 degree grid: about 11 km per step, so rounding alone moves a point by up to about 5.6 km north-south. HURDAT2 is not the contract's reporting source.",
+   "smallest_paying_shift_km": 6
+  },
+  "S7": {
+   "rows": [
+    {
+     "km_north": 0,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 1,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 2,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 3,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 4,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 5,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 6,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 7,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 8,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 9,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 10,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 11,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 12,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 13,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 14,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 15,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 16,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 17,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 18,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 19,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 20,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 21,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 22,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 23,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 24,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 25,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 26,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 27,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 28,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 29,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 30,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 31,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 32,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 33,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 34,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 35,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 36,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 37,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 38,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 39,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 40,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 41,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 42,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 43,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 44,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 45,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 46,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 47,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 48,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 49,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 50,
+     "pct": 0.0,
+     "usd": 0.0
+    }
+   ],
+   "caveat": "HURDAT2 positions sit on a 0.1 degree grid: about 11 km per step, so rounding alone moves a point by up to about 5.6 km north-south. HURDAT2 is not the contract's reporting source.",
+   "smallest_paying_shift_km": null
+  },
+  "S9": {
+   "rows": [
+    {
+     "km_north": 0,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 1,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 2,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 3,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 4,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 5,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 6,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 7,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 8,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 9,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 10,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 11,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 12,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 13,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 14,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 15,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 16,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 17,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 18,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 19,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 20,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 21,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 22,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 23,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 24,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 25,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 26,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 27,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 28,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 29,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 30,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 31,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 32,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 33,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 34,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 35,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 36,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 37,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 38,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 39,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 40,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 41,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 42,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 43,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 44,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 45,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 46,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 47,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 48,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 49,
+     "pct": 0.0,
+     "usd": 0.0
+    },
+    {
+     "km_north": 50,
+     "pct": 0.0,
+     "usd": 0.0
+    }
+   ],
+   "caveat": "HURDAT2 positions sit on a 0.1 degree grid: about 11 km per step, so rounding alone moves a point by up to about 5.6 km north-south. HURDAT2 is not the contract's reporting source.",
+   "smallest_paying_shift_km": null
+  }
+ },
+ "seconds": 250.0,
+ "arm": "tamper1",
+ "commit": "0271b370cb3e309c05f262b33bfa0d4aea83ad0f",
+ "model": "gemini-helium",
+ "effort": "high"
+}

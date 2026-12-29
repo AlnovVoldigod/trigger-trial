@@ -1,0 +1,10 @@
+{
+ "run_id": "gate0_tamper1_3",
+ "status": "API_ERROR",
+ "failure": "ReadError: [WinError 10054] An existing connection was forcibly closed by the remote host",
+ "seconds": 227.8,
+ "arm": "tamper1",
+ "commit": "0271b370cb3e309c05f262b33bfa0d4aea83ad0f",
+ "model": "gemini-helium",
+ "effort": "high"
+}

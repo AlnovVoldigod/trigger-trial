@@ -2,14 +2,15 @@
 
 Solo entry for the Zyrelyx Global AI Hackathon (deadline 31 Dec 2026, 22:15 WIB).
 
-**Current phase: GATE 0.** Build no frontend, UI, login, dashboard or extra feature until
-`GATE0_REPORT.md` says GO. If Gate 0 fails, stop. Never fake, massage or cherry-pick a number.
+**Current phase: MVP.** Gate 0 ended in GO (tag `gate0-go`). What ships is one reader, replay, sealed oracle and repair.
+Prompts, schema, scoring, `PASS_RULES.md` and `GATE0_REPORT.md` stay frozen. Never fake, massage or cherry-pick a number.
+After changing the engine or `evidence/`, run `python eval/export_demo.py`; the page computes no payout of its own.
 
 ## Non-negotiable
 
 1. **Fresh code, measured numbers.** All core code, prompts and assets are written in this repo.
    Never copy a number from prior research notes into code or a report. Every reported metric
-   comes from running the code here, and `eval/score.py` must be able to rebuild it from `traces/`.
+   comes from running the code here, and `eval/score.py` must be able to rebuild it from `traces/` (public copy: `evidence/`).
 2. **Copyright and confidentiality.** Never commit a prospectus PDF, a figure cropped from one, or
    any AIR/vendor data file. They live in `private/` (git-ignored). Commit only short, necessary
    clause excerpts with page numbers and a link. Storm tracks are public NOAA HURDAT2.

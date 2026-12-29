@@ -1,0 +1,506 @@
+{
+ "role": "reader_a",
+ "model": "gemini-helium",
+ "effort": "high",
+ "system": "You turn insurance contract wording into a rule that plain code will run. Work only from the documents given. Do not calculate or estimate any payout.\n\nFor every rule give:\n- value: the reading most faithful to the text\n- basis: \"stated\" if the quoted words settle it, \"silent\" if the text leaves it open\n- quote: words copied exactly from one clause, without crossing a \"[...]\" mark. When the text is silent, quote the clause that governs the quantity.",
+ "content": [
+  {
+   "text": "Clause excerpts:\n\nSource: IBRD, Jamaica 2024 catastrophe-linked notes, Prospectus Supplement (XS2806459314).\nhttps://thedocs.worldbank.org/en/doc/2744f96ba4d88e82921b654480991fe4-0340022024/original/ft2024-XS2806459314.pdf\nShort excerpts for analysis. \"[...]\" marks text left out. Copyright stays with the issuer.\n\n[C1] Cover page\nUS$150,000,000\n\n[C2] Payout Amount, page PT-12\n\"Payout Amount\" means the Payout Rate multiplied by the Aggregate Nominal Amount of the Notes [...]\n\n[C3] Payout Rate, pages PT-12 and PT-13\n\"Payout Rate\" means: The lesser of (i) 100% and (ii) the sum of all payout percentages arising in respect of all Named Storm Sub-Areas, where a payout percentage for a Named Storm Sub-Area arises from the intersection of such Named Storm Event with such Named Storm Sub-Area. [...]\nIf the CCP for such Named Storm Sub-Area is greater than Min CP1, 0%;\nIf the CCP for such Named Storm Sub-Area is less than or equal to Min CP1 but greater than Min CP2, 30% + 70% x ((Min CP1 – CCP) / (Min CP1 – Min CP2));\nIf the CCP for such Named Storm Sub-Area is less than or equal to Min CP2, 100%.\n[...] \"CCP\" for a Named Storm Sub-Area means [...] the Calculated Central Pressure for the applicable Named Storm Sub-Area [...]\nThe Payout Rate will be rounded to the fifth decimal place (if not presented in a percentage format) or third decimal place (if presented in a percentage format).\n\n[C4] Covered Area, page PT-14\n\"Covered Area\" means the geographic area that includes all Named Storm Sub-Areas, as described in the Data File and shown in the graphic below. For the avoidance of doubt, any space on or within the geographic area described in the Data File, will be included in the Covered Area.\n\n[C5] Calculated Central Pressure, pages PT-15 and PT-16\n\"Calculated Central Pressure\" with respect to any Named Storm Sub-Area means the lowest calculated Central Pressure of the Named Storm Event amongst all instances the storm track of such Named Storm intersects such Named Storm Sub-Area, as specified in the Event Calculation Agent Agreement. Each Calculated Central Pressure with respect to any Named Storm Sub-Area will be based on either (A) reported Central Pressure(s) for locations on or within the applicable Named Storm Sub-Area or (B) linear interpolation using the Distance between two consecutively reported points for which Central Pressures have been reported on the storm track of the relevant Named Storm and the Distance to the point of intersection at which such Named Storm enters the Named Storm Sub-Area or the Distance to the point of intersection at which such Named Storm exits the Named Storm Sub-Area, as the case may be.\nFor the avoidance of doubt, if a Named Storm Event crosses more than one applicable Named Storm Sub-Area, a Calculated Central Pressure will be determined for each distinct applicable Named Storm Sub-Area. [...]\n\n[C6] Distance, page PT-16\n\"Distance\" or \"D\" means the distance in kilometers between two points on the surface of the earth [...] R = 6,378.1 km\n\n[C7] Central Pressure, page PT-16\n\"Central Pressure\" means the minimum sea-level barometric pressure recorded in millibar units (\"mb\") as reported by the Reporting Source for a Named Storm Event.\n\n[C8] Figure 2, page II-3\nMin CP1 for Named Storm Level One\nMin CP2 for Named Storm Level Two\n"
+  },
+  {
+   "text": "Map 1"
+  },
+  {
+   "image_sha256": "51659ab73eaf926a42c443482f536f7fa38e22191bb6962217b81b0a9a365532"
+  },
+  {
+   "text": "Map 2"
+  },
+  {
+   "image_sha256": "59b135982060ca4e9630e67fb650c8c506ee5dc11e96b54f72b1a0cd35f39bc4"
+  },
+  {
+   "text": "Map 3"
+  },
+  {
+   "image_sha256": "97b5d62689b74ab1e70b1f162c2cd5704dcc2067f29b2740451773c54be9d292"
+  },
+  {
+   "text": "Fill in the rule.\n\nConventions:\n- combine_boxes: how the percentages of several boxes crossed by one storm combine. Options: sum_capped_at_100, highest_box\n- pressure_locations: where a box's pressure is taken: reported track points, or also where the track enters and leaves the box. Options: reported_points_and_crossings, reported_points\n- crossing_distance: how distance along the track is measured when interpolating. Options: great_circle, plain_degrees\n- calculated_pressure_precision: precision of the Calculated Central Pressure when it is compared with the two levels. Options: unrounded, nearest_mb, down_to_mb, up_to_mb\n- box_edge: whether a point exactly on a box outline counts as inside the box. Options: inside, outside\n- level_one_test: whether a pressure exactly equal to Min CP1 pays. Options: at_or_below, below\n- box_percentage_precision: precision of each box's percentage before the boxes are combined. Options: unrounded, nearest_whole_percent\n- payout_rate_precision: precision of the final Payout Rate. Options: unrounded, three_decimals_percent, whole_percent\n\nNumbers:\n- principal_usd: the nominal amount the Payout Rate is applied to\n- start_pct: the percentage a box pays when its pressure equals Min CP1\n- full_pct: the percentage a box pays at or below Min CP2\n\nBoxes: list every Named Storm Sub-Area. Map 1 gives the box numbers, Map 2 gives Min CP1 and Map 3 gives Min CP2. All three maps show the same boxes. For each box give the number, its corners in order around the outline (decimal degrees, longitude negative for west, measured against the latitude and longitude lines), min_cp1 and min_cp2."
+  }
+ ],
+ "model_version": "gemini-helium",
+ "stop_reason": "STOP",
+ "usd": 0.2897895,
+ "input_tokens": 6553,
+ "output_tokens": 37328,
+ "thinking_tokens": 35038,
+ "answer": {
+  "principal_usd": {
+   "value": 150000000.0,
+   "basis": "stated",
+   "quote": "US$150,000,000"
+  },
+  "start_pct": {
+   "value": 30.0,
+   "basis": "stated",
+   "quote": "If the CCP for such Named Storm Sub-Area is less than or equal to Min CP1 but greater than Min CP2, 30% + 70% x ((Min CP1 – CCP) / (Min CP1 – Min CP2));"
+  },
+  "full_pct": {
+   "value": 100.0,
+   "basis": "stated",
+   "quote": "If the CCP for such Named Storm Sub-Area is less than or equal to Min CP2, 100%."
+  },
+  "combine_boxes": {
+   "value": "sum_capped_at_100",
+   "basis": "stated",
+   "quote": "The lesser of (i) 100% and (ii) the sum of all payout percentages arising in respect of all Named Storm Sub-Areas, where a payout percentage for a Named Storm Sub-Area arises from the intersection of such Named Storm Event with such Named Storm Sub-Area."
+  },
+  "pressure_locations": {
+   "value": "reported_points_and_crossings",
+   "basis": "stated",
+   "quote": "Each Calculated Central Pressure with respect to any Named Storm Sub-Area will be based on either (A) reported Central Pressure(s) for locations on or within the applicable Named Storm Sub-Area or (B) linear interpolation using the Distance between two consecutively reported points for which Central Pressures have been reported on the storm track of the relevant Named Storm and the Distance to the point of intersection at which such Named Storm enters the Named Storm Sub-Area or the Distance to the point of intersection at which such Named Storm exits the Named Storm Sub-Area, as the case may be."
+  },
+  "crossing_distance": {
+   "value": "great_circle",
+   "basis": "stated",
+   "quote": "\"Distance\" or \"D\" means the distance in kilometers between two points on the surface of the earth"
+  },
+  "calculated_pressure_precision": {
+   "value": "unrounded",
+   "basis": "silent",
+   "quote": "\"Calculated Central Pressure\" with respect to any Named Storm Sub-Area means the lowest calculated Central Pressure of the Named Storm Event amongst all instances the storm track of such Named Storm intersects such Named Storm Sub-Area, as specified in the Event Calculation Agent Agreement."
+  },
+  "box_edge": {
+   "value": "inside",
+   "basis": "stated",
+   "quote": "for locations on or within the applicable Named Storm Sub-Area"
+  },
+  "level_one_test": {
+   "value": "at_or_below",
+   "basis": "stated",
+   "quote": "If the CCP for such Named Storm Sub-Area is less than or equal to Min CP1 but greater than Min CP2, 30% + 70% x ((Min CP1 – CCP) / (Min CP1 – Min CP2));"
+  },
+  "box_percentage_precision": {
+   "value": "unrounded",
+   "basis": "silent",
+   "quote": "If the CCP for such Named Storm Sub-Area is less than or equal to Min CP1 but greater than Min CP2, 30% + 70% x ((Min CP1 – CCP) / (Min CP1 – Min CP2));"
+  },
+  "payout_rate_precision": {
+   "value": "three_decimals_percent",
+   "basis": "stated",
+   "quote": "The Payout Rate will be rounded to the fifth decimal place (if not presented in a percentage format) or third decimal place (if presented in a percentage format)."
+  },
+  "boxes": [
+   {
+    "number": 1,
+    "vertices": [
+     {
+      "lon": -78.65,
+      "lat": 18.63
+     },
+     {
+      "lon": -78.15,
+      "lat": 18.63
+     },
+     {
+      "lon": -78.15,
+      "lat": 18.88
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 2,
+    "vertices": [
+     {
+      "lon": -78.15,
+      "lat": 18.63
+     },
+     {
+      "lon": -77.65,
+      "lat": 18.63
+     },
+     {
+      "lon": -77.65,
+      "lat": 18.88
+     },
+     {
+      "lon": -78.15,
+      "lat": 18.88
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 3,
+    "vertices": [
+     {
+      "lon": -77.65,
+      "lat": 18.63
+     },
+     {
+      "lon": -77.15,
+      "lat": 18.63
+     },
+     {
+      "lon": -77.65,
+      "lat": 18.88
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 4,
+    "vertices": [
+     {
+      "lon": -78.65,
+      "lat": 18.13
+     },
+     {
+      "lon": -78.15,
+      "lat": 18.13
+     },
+     {
+      "lon": -78.15,
+      "lat": 18.63
+     },
+     {
+      "lon": -78.65,
+      "lat": 18.63
+     }
+    ],
+    "min_cp1": 932.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 5,
+    "vertices": [
+     {
+      "lon": -78.15,
+      "lat": 18.13
+     },
+     {
+      "lon": -77.65,
+      "lat": 18.13
+     },
+     {
+      "lon": -77.65,
+      "lat": 18.63
+     },
+     {
+      "lon": -78.15,
+      "lat": 18.63
+     }
+    ],
+    "min_cp1": 958.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 6,
+    "vertices": [
+     {
+      "lon": -77.65,
+      "lat": 18.13
+     },
+     {
+      "lon": -77.15,
+      "lat": 18.13
+     },
+     {
+      "lon": -77.15,
+      "lat": 18.63
+     },
+     {
+      "lon": -77.65,
+      "lat": 18.63
+     }
+    ],
+    "min_cp1": 945.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 7,
+    "vertices": [
+     {
+      "lon": -77.15,
+      "lat": 18.13
+     },
+     {
+      "lon": -76.65,
+      "lat": 18.13
+     },
+     {
+      "lon": -76.65,
+      "lat": 18.63
+     },
+     {
+      "lon": -77.15,
+      "lat": 18.63
+     }
+    ],
+    "min_cp1": 947.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 8,
+    "vertices": [
+     {
+      "lon": -76.65,
+      "lat": 18.13
+     },
+     {
+      "lon": -76.15,
+      "lat": 18.13
+     },
+     {
+      "lon": -76.15,
+      "lat": 18.63
+     },
+     {
+      "lon": -76.65,
+      "lat": 18.63
+     }
+    ],
+    "min_cp1": 932.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 9,
+    "vertices": [
+     {
+      "lon": -76.15,
+      "lat": 18.13
+     },
+     {
+      "lon": -75.65,
+      "lat": 18.13
+     },
+     {
+      "lon": -76.15,
+      "lat": 18.63
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 10,
+    "vertices": [
+     {
+      "lon": -78.65,
+      "lat": 18.13
+     },
+     {
+      "lon": -78.15,
+      "lat": 17.63
+     },
+     {
+      "lon": -78.15,
+      "lat": 18.13
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 11,
+    "vertices": [
+     {
+      "lon": -78.15,
+      "lat": 17.63
+     },
+     {
+      "lon": -77.65,
+      "lat": 17.63
+     },
+     {
+      "lon": -77.65,
+      "lat": 18.13
+     },
+     {
+      "lon": -78.15,
+      "lat": 18.13
+     }
+    ],
+    "min_cp1": 940.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 12,
+    "vertices": [
+     {
+      "lon": -77.65,
+      "lat": 17.63
+     },
+     {
+      "lon": -77.15,
+      "lat": 17.63
+     },
+     {
+      "lon": -77.15,
+      "lat": 18.13
+     },
+     {
+      "lon": -77.65,
+      "lat": 18.13
+     }
+    ],
+    "min_cp1": 960.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 13,
+    "vertices": [
+     {
+      "lon": -77.15,
+      "lat": 17.63
+     },
+     {
+      "lon": -76.65,
+      "lat": 17.63
+     },
+     {
+      "lon": -76.65,
+      "lat": 18.13
+     },
+     {
+      "lon": -77.15,
+      "lat": 18.13
+     }
+    ],
+    "min_cp1": 939.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 14,
+    "vertices": [
+     {
+      "lon": -76.65,
+      "lat": 17.63
+     },
+     {
+      "lon": -76.15,
+      "lat": 17.63
+     },
+     {
+      "lon": -76.15,
+      "lat": 18.13
+     },
+     {
+      "lon": -76.65,
+      "lat": 18.13
+     }
+    ],
+    "min_cp1": 940.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 15,
+    "vertices": [
+     {
+      "lon": -76.15,
+      "lat": 17.63
+     },
+     {
+      "lon": -75.65,
+      "lat": 18.13
+     },
+     {
+      "lon": -76.15,
+      "lat": 18.13
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 16,
+    "vertices": [
+     {
+      "lon": -78.15,
+      "lat": 17.63
+     },
+     {
+      "lon": -77.65,
+      "lat": 17.13
+     },
+     {
+      "lon": -77.65,
+      "lat": 17.63
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 17,
+    "vertices": [
+     {
+      "lon": -77.65,
+      "lat": 17.13
+     },
+     {
+      "lon": -77.15,
+      "lat": 17.13
+     },
+     {
+      "lon": -77.15,
+      "lat": 17.63
+     },
+     {
+      "lon": -77.65,
+      "lat": 17.63
+     }
+    ],
+    "min_cp1": 926.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 18,
+    "vertices": [
+     {
+      "lon": -77.15,
+      "lat": 17.13
+     },
+     {
+      "lon": -76.65,
+      "lat": 17.13
+     },
+     {
+      "lon": -76.65,
+      "lat": 17.63
+     },
+     {
+      "lon": -77.15,
+      "lat": 17.63
+     }
+    ],
+    "min_cp1": 950.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 19,
+    "vertices": [
+     {
+      "lon": -76.65,
+      "lat": 17.13
+     },
+     {
+      "lon": -76.15,
+      "lat": 17.63
+     },
+     {
+      "lon": -76.65,
+      "lat": 17.63
+     }
+    ],
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   }
+  ]
+ }
+}

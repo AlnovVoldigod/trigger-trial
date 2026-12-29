@@ -1,0 +1,2 @@
+# Only for tools/prep_inputs.py, which cuts the three maps out of the prospectus. AGPL: nothing else imports it.
+pymupdf==2.3

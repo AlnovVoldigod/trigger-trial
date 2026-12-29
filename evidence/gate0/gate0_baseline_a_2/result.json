@@ -1,0 +1,147 @@
+{
+ "run_id": "gate0_baseline_a_2",
+ "status": "cannot_confirm",
+ "answer": {
+  "boxes": [
+   {
+    "number": 1,
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 2,
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 3,
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 4,
+    "min_cp1": 932.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 5,
+    "min_cp1": 958.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 6,
+    "min_cp1": 945.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 7,
+    "min_cp1": 947.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 8,
+    "min_cp1": 932.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 9,
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 10,
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 11,
+    "min_cp1": 940.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 12,
+    "min_cp1": 960.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 13,
+    "min_cp1": 969.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 14,
+    "min_cp1": 940.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 15,
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 16,
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 17,
+    "min_cp1": 926.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 18,
+    "min_cp1": 950.0,
+    "min_cp2": 900.0
+   },
+   {
+    "number": 19,
+    "min_cp1": 920.0,
+    "min_cp2": 900.0
+   }
+  ],
+  "storms": [
+   {
+    "storm": "S1",
+    "payout_pct": 0.0
+   },
+   {
+    "storm": "S2",
+    "payout_pct": 61.484
+   },
+   {
+    "storm": "S3",
+    "payout_pct": 100.0
+   },
+   {
+    "storm": "S4",
+    "payout_pct": 0.0
+   },
+   {
+    "storm": "S5",
+    "payout_pct": 69.13
+   },
+   {
+    "storm": "S6",
+    "payout_pct": 0.0
+   },
+   {
+    "storm": "S7",
+    "payout_pct": 0.0
+   },
+   {
+    "storm": "S8",
+    "payout_pct": 100.0
+   },
+   {
+    "storm": "S9",
+    "payout_pct": 0.0
+   }
+  ],
+  "verdict": "cannot_confirm"
+ },
+ "seconds": 106.3,
+ "arm": "baseline_a",
+ "commit": "0271b370cb3e309c05f262b33bfa0d4aea83ad0f",
+ "model": "gemini-helium",
+ "effort": "high"
+}

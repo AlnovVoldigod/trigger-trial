@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trigger Trial: Jamaica 2024 catastrophe bond audit</title>
+<link rel="icon" href="data:,">
+<style>
+/* Served from this folder, so the page looks the same on every machine and offline. Licences: fonts/. */
+@font-face { font-family: "National Park"; src: url(fonts/NationalPark-wght.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: B612; src: url(fonts/B612-Regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: B612; src: url(fonts/B612-Bold.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: B612; src: url(fonts/B612-Italic.ttf) format("truetype"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url(fonts/SourceSans3VF-Upright.ttf.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+/* Each status is a chart material with one meaning, the same on the maps, in the tables and on the verdicts. */
+:root {
+  color-scheme: light;
+  --sea: #0f4254; --wake: #2a6a82; --foam: #dcedf3;  /* the ground, the storm tracks on it, quieter text on it */
+  --plate: #fefefc; --ink: #1b2631; --soft: #55626e; --rule: #c9d0d3;  /* a chart sheet and what is printed on it */
+  --tested: #e4ce8e;  /* a storm pins this level down; also MATCH, which covers tested storms only */
+  --band: #c6eafb;    /* NOT TESTED: the nautical chart symbol for unsurveyed water */
+  --silent: #a3176b;  /* the contract text is silent, or the readings disagree */
+  --pays: #5a6875;    /* a box that pays */
+  --round: #e3e7e8;   /* rounding in the track data */
+  --bands: repeating-linear-gradient(var(--plate) 0 2px, var(--band) 2px 4px);
+  /* Each face has one job. The fallbacks are Windows, macOS and iOS, then anything else. */
+  --head: "National Park", Bahnschrift, "DIN Alternate", system-ui, sans-serif;  /* speaks. Its digits differ in width: never for figures that change */
+  --fig: B612, "Segoe UI", system-ui, sans-serif;  /* measures: figures and map lettering, drawn for cockpit screens */
+  --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;  /* explains */
+  --quote: Charter, "Bitstream Charter", "Sitka Text", Cambria, "Noto Serif", serif;  /* the contract's own words, nothing else */
+  --move: 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; color: var(--plate); background: var(--sea); font: 17px/1.5 var(--sans); font-variant-numeric: lining-nums tabular-nums; }
+h1, h2, h3, .tabs { font-family: var(--head); font-weight: 700; line-height: 1.2; }
+th, .stamp { font-weight: 600; line-height: 1.2; }
+.figure { font-family: var(--fig); font-weight: 700; line-height: 1.2; }
+.num { font-family: var(--fig); font-size: 14px; }
+h1 { font-size: 24px; font-weight: 800; margin: 0; }
+h2 { font-size: clamp(32px, 3.4vw, 48px); font-weight: 800; letter-spacing: -0.01em; line-height: 1.06; margin: 0 0 12px; max-width: 24em; text-wrap: balance; }
+h3 { font-size: 20px; margin: 0 0 8px; }
+p { margin: 0 0 12px; max-width: 34em; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.sheet { color: var(--ink); background: var(--plate); padding: 24px 28px; }
+.soft { color: var(--soft); }
+.after { margin-top: 12px; }
+.sr { user-select: none; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.top, main, footer { max-width: 1400px; margin: 0 auto; padding: 0 36px; }
+#ground { position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: 1000px; color: var(--wake); -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
+.top { display: flex; align-items: stretch; gap: 28px; min-height: 72px; }
+.name { align-self: center; }
+.name p { margin: 0; font-size: 15px; color: var(--foam); }
+.tabs { display: flex; margin-left: auto; font-size: 18px; }
+.tabs a { display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 16px; text-decoration: none; white-space: nowrap; }
+.tabs a:hover { background: var(--wake); }
+.tabs a[aria-selected=true] { background: var(--plate); color: var(--ink); }
+.tabs a:focus-visible { outline-offset: -5px; }
+#badge { align-self: center; width: 330px; margin: 0; font-size: 15px; line-height: 1.45; }
+#badge b { font-weight: 600; }
+#badge b::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 7px; border: 1.5px solid currentColor; border-radius: 50%; }
+#badge.live b::before { background: currentColor; }
+#badge span { display: block; color: var(--foam); }
+#badge u { text-decoration: none; }
+.findings h2 { font-size: 20px; letter-spacing: 0; margin: 0; }
+.findings ul { margin: 0; padding: 0; list-style: none; }
+.findings a { display: flex; align-items: center; min-height: 52px; padding: 8px 0; line-height: 1.35; border-bottom: 1px solid var(--wake); text-decoration-color: var(--foam); }
+.findings a:hover { text-decoration-thickness: 2px; }
+
+/* Only the open view fades when the tab changes. The header stays put and can be clicked meanwhile. */
+:root { view-transition-name: none; }
+main { view-transition-name: view; }
+::view-transition { pointer-events: none; }
+::view-transition-group(*) { animation-duration: 160ms; animation-timing-function: cubic-bezier(0.2, 0, 0, 1); }
+
+section { padding: 36px 0 44px; scroll-margin-top: 100vh; }
+section h2:focus-visible { outline-offset: 4px; }
+.cols { display: grid; gap: 28px 36px; align-items: start; }
+.cols > * { min-width: 0; }
+#map .cols { grid-template: "text map" "finds map" "table map" 1fr / minmax(0, 10fr) minmax(0, 19fr); }
+#map-text { grid-area: text; } .findings { grid-area: finds; } #levels { grid-area: table; }
+#map-sheet { grid-area: map; position: sticky; top: 16px; transform-origin: 0 0; }  /* stays beside the table, which it is linked to */
+#replay { font: 700 18px/1.2 var(--head); color: var(--ink); background: var(--tested); border: 0; padding: 12px 18px; min-height: 44px; cursor: pointer; }
+#headline { font-size: clamp(32px, 3vw, 43px); }
+#ground-note { margin: 14px 0 0; font-size: 15px; color: var(--foam); }
+#replay:hover { background: var(--plate); }
+#how-link { display: inline-flex; align-items: center; min-height: 44px; margin-left: 16px; }
+
+/* The audit as a picture: what each party does, and the one thing it passes on. Arrows sit in tracks of their own. */
+#how { margin-top: 48px; scroll-margin-top: 16px; }
+#how > p { margin-bottom: 20px; }
+#flow { display: grid; padding: 32px 28px; grid-template: "read a replay b check c match" auto ". . back . down . ." 72px ". . fix fix fix d abstain" auto / minmax(0, 1fr) 92px minmax(0, 1fr) 92px minmax(0, 1fr) 92px minmax(0, 1fr); }
+#flow ol, #flow ul { display: contents; list-style: none; }
+#flow li p { margin: 0; font-size: 16px; line-height: 1.4; }
+#flow ol li { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1.5px solid var(--ink); }
+#flow ol li h3 { margin: 0; }
+#flow ol li p:last-child { max-width: none; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--rule); font-weight: 600; }
+#flow ol .vault { color: var(--plate); background: var(--ink); outline: 1.5px solid var(--ink); outline-offset: 4px; }
+#flow ul p { margin-top: 10px; }
+#flow ul .stamp { display: block; }
+#flow .stamp { color: var(--ink); }
+#flow .stamp.abstain { color: var(--plate); }
+.to { position: relative; display: flex; font: 14px/1.2 var(--sans); color: var(--soft); }
+.to::before, .to::after { content: ""; position: absolute; border: 0 solid var(--ink); }
+.to::after { width: 10px; height: 10px; border-width: 2px 2px 0 0; }
+.to.a, .to.b, .to.c, .to.d { height: 0; margin: 30px 10px 0; align-items: flex-end; justify-content: center; text-align: center; }
+.to.a span, .to.b span, .to.c span, .to.d span { padding-bottom: 8px; }
+.to.a::before, .to.b::before, .to.c::before, .to.d::before { left: 0; right: 0; top: -1px; border-top-width: 2px; }
+.to.a::after, .to.b::after, .to.c::after, .to.d::after { right: 0; top: -5px; transform: rotate(45deg); }
+.to.down, .to.back { justify-self: center; width: 0; margin: 10px 0; align-items: center; white-space: nowrap; }
+.to.down span, .to.back span { padding-left: 16px; }
+.to.down::before, .to.back::before { top: 0; bottom: 0; left: -1px; border-left-width: 2px; }
+.to.down::after { bottom: 0; left: -6px; transform: rotate(135deg); }
+.to.back::after { top: 0; left: -6px; transform: rotate(-45deg); }
+#repair .cols { grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); }
+#repair .cols + .cols { margin: 28px 0; padding-top: 22px; border-top: 1px solid var(--rule); }
+
+.scroll { overflow-x: auto; margin: -4px; padding: 4px; }  /* room for a focus outline */
+table { border-collapse: collapse; width: 100%; font-size: 16px; line-height: 1.35; }
+caption { text-align: left; font: 700 20px/1.2 var(--head); padding-bottom: 8px; }
+th, td { text-align: left; vertical-align: top; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--rule); }
+thead th { border-bottom: 2px solid var(--ink); vertical-align: bottom; }
+.num { text-align: right; white-space: nowrap; }
+.differs td, .differs th { background: #f9ecf3; }
+.differs > :first-child { box-shadow: inset 3px 0 var(--silent); padding-left: 12px; }
+
+.stamp { display: inline-block; padding: 3px 9px; font-family: var(--sans); font-size: 15px; border: 1.5px solid var(--ink); background: var(--plate); }
+.stamp.match, .stamp.tested { background: var(--tested); }
+.stamp.abstain { background: var(--ink); color: var(--plate); }
+.stamp.untested { background: var(--bands); border: 1.5px dashed var(--ink); }
+.stamp.untested span { background: var(--plate); padding: 0 4px; }
+td .stamp { white-space: nowrap; }
+.stamp.big { font-size: 19px; padding: 8px 14px 6px; }
+.silent { color: var(--silent); font-weight: 600; }
+
+.map svg, .plot svg { display: block; width: 100%; }
+.map text, .plot text { font: 11.5px var(--fig); fill: var(--ink); }
+.map .halo, .plot .halo { paint-order: stroke; stroke: var(--plate); stroke-width: 4px; stroke-linejoin: round; }
+.map .halo.on { stroke: var(--tested); }
+.map .halo.paid { fill: var(--plate); stroke: var(--pays); }
+.map .graticule { stroke: var(--rule); fill: none; }
+.map .outline { fill: none; stroke: var(--ink); stroke-width: .75; }
+.map .limit { fill: none; stroke: var(--ink); stroke-dasharray: 5 3; stroke-width: .75; }
+.map .solid { fill: var(--tested); stroke: var(--ink); stroke-width: 2; }
+.map .coast { fill: none; stroke: var(--soft); stroke-width: 1.25; stroke-linejoin: round; pointer-events: none; }
+.map text.no, .map text.place { fill: var(--soft); }
+.map text.no.paid { fill: var(--plate); }
+.map text.sea { font-style: italic; fill: var(--soft); }
+.map text.reading { font-style: italic; }
+.map .town { fill: var(--plate); stroke: var(--soft); stroke-width: 1.5; }
+.map .pick { fill: none; stroke: none; }
+.map g[role=button] { cursor: pointer; outline: none; }
+.map .pick { pointer-events: none; }
+.map .hot .pick { stroke: var(--ink); stroke-width: 2.5; }
+.map .hot .at { stroke: var(--ink); stroke-width: 5; }
+.map g[aria-pressed=true] .pick { stroke: var(--ink); stroke-width: 4; }
+.map g:focus-visible .pick { stroke: var(--ink); stroke-width: 4; stroke-dasharray: 7 4; }
+.map .track { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+.map .casing { fill: none; stroke: var(--plate); stroke-width: 6; }
+.map .was { fill: none; stroke: var(--soft); stroke-width: 1.25; }
+.map .rounding { fill: var(--soft); fill-opacity: .2; stroke: var(--soft); stroke-width: .75; }
+.map .ghost { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 7 4; }
+.map .hair { fill: none; stroke: var(--ink); stroke-width: 1; shape-rendering: crispEdges; }
+.map .fix { fill: var(--plate); stroke: var(--ink); stroke-width: 2.5; }
+.map .head { fill: var(--ink); stroke: var(--plate); stroke-width: 2; }
+.map .outline.entered { stroke-width: 3.5; }
+
+.key { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 16px; }
+.key i { display: inline-block; width: 24px; height: 14px; margin-right: 7px; vertical-align: -2px; border: 1.5px solid var(--ink); }
+.key .t { background: var(--tested); }
+.key .n { background: var(--bands); border-style: dashed; border-width: 1px; }
+.key .p { background: var(--pays); }
+.key .r { background: var(--round); border: 1px solid var(--soft); border-width: 0 1px; }
+.key .s { background: var(--silent); border: 0; height: 6px; vertical-align: 2px; }
+.key .o { width: 11px; height: 11px; border-width: 2px; border-radius: 50%; vertical-align: -1px; }
+.key .l { width: 8px; height: 8px; border-width: 2px; border-radius: 50%; vertical-align: 0; }
+.key .f { width: 9px; height: 9px; border-radius: 50%; background: var(--soft); border: 0; vertical-align: 0; }
+
+#box-detail { display: grid; grid-template-columns: 84px 1fr 1fr; gap: 0 24px; margin-top: 16px; padding-top: 12px; border-top: 2px solid var(--ink); min-height: 142px; }
+#box-detail p { margin: 6px 0 0; font-size: 16px; line-height: 1.4; }
+#box-detail > p { grid-column: 2 / -1; }
+#box-detail .at { box-shadow: 0 -12px 0 -9px var(--ink); }
+.figure { font-size: 20px; }
+.figure i { display: inline-block; font-style: normal; }
+#levels { margin: 0; padding: 12px 16px; }
+#levels td, #levels th { padding: 3px 12px 2px; }
+#levels thead th { white-space: normal; }
+#levels td:last-child { white-space: nowrap; }
+#levels tbody tr { cursor: pointer; }
+#levels tbody tr > * { height: 26px; }
+#levels .on { background: var(--tested); font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--ink); }
+#levels .off { background: var(--bands); }
+#levels .off b { font-weight: 400; background: var(--plate); padding: 0 4px; margin-right: -4px; }
+#levels .hot th, #levels .hot td:last-child { background: var(--round); }
+#levels .hot .at { box-shadow: inset 0 0 0 3px var(--ink); }
+#levels [aria-current] th { background: var(--ink); color: var(--plate); }
+
+del { color: var(--silent); }
+ins { color: var(--silent); font-weight: 600; text-underline-offset: 3px; }
+#diff button { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline 1px var(--rule); text-underline-offset: 4px; }
+#diff button:hover, #diff button[aria-pressed=true] { text-decoration: underline 2px var(--ink); }
+#dean { border-left: 3px solid var(--rule); padding-left: 16px; }
+#dean.tied { border-color: var(--silent); }
+#tie { min-height: 45px; margin: 0; }
+.choice { display: flex; flex-wrap: wrap; margin: 0 0 6px; }
+.choice button + button { margin-left: -1px; }
+.choice button[aria-pressed=true] { background: var(--ink); color: var(--plate); }
+#dean-pays { margin: 14px 0 6px; }
+#dean-pays .figure { font-size: 42px; line-height: 1; }
+#dean-line .dot { transition: transform 450ms cubic-bezier(0.2, 0, 0, 1); }
+#dean-line .moved { opacity: 0; transition: opacity var(--move); }
+#dean-line.repaired .moved { opacity: 1; }
+#dean-compare small { display: block; font: 15px/1.4 var(--sans); color: var(--soft); }
+#dean-compare .now { background: var(--round); }
+#dean-compare .num { padding-left: 8px; padding-right: 8px; }
+.sum th, .sum td { font-weight: 600; }
+#clause { margin-top: 14px; min-height: 222px; }
+blockquote { margin: 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--rule); font: 16px/1.5 var(--quote); max-width: 34em; }
+details { margin: 0 0 12px; }
+summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
+ol.steps { padding-left: 20px; margin: 0 0 14px; }
+ol.steps li { margin-bottom: 12px; }
+ol.steps .stamp { margin-top: 4px; }
+
+#walk { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+#walk ol { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+#walk li + li { margin-left: -1px; }
+#walk [aria-current] { background: var(--ink); color: var(--plate); }
+#next-step { min-width: 206px; }
+.later { visibility: hidden; }
+.grid { margin: 4px 0 10px; }
+.grid svg { display: block; width: 100%; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 16px; margin: 0 0 14px; }
+label { display: block; font-size: 15px; color: var(--soft); }
+select, .controls button, .choice button, #walk button { font: inherit; color: inherit; background: var(--plate); border: 1px solid var(--ink); border-radius: 0; padding: 5px 10px; min-height: 38px; max-width: 100%; }
+.controls button, .choice button, #walk button { cursor: pointer; }
+.controls button:hover, .choice button:hover, #walk button:hover { background: var(--round); }
+.choice button[aria-pressed=true]:hover, #walk [aria-current]:hover { background: var(--ink); }
+.choice button:focus-visible, #walk button:focus-visible { position: relative; z-index: 1; }
+#play { flex: none; min-width: 104px; }
+.controls button:disabled { opacity: .55; cursor: wait; }
+code { font-size: .92em; overflow-wrap: anywhere; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin-top: 14px; }
+.pair > div { display: grid; grid-row: span 6; grid-template-rows: subgrid; min-width: 0; align-content: start; }
+.pair .map { margin: 10px 0 16px; }
+
+#shift .cols { grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); grid-template-areas: "map read" "map plot" "more table"; grid-template-rows: auto auto 1fr; gap: 14px 36px; }
+#shift-left { grid-area: map; } #shift-read { grid-area: read; } #shift-dial { grid-area: plot; } #shift-table { grid-area: table; } #shift-more { grid-area: more; }
+#shift-read { display: grid; grid-template: auto auto 1fr / repeat(3, minmax(0, 1fr)); gap: 0 24px; border-top: 2px solid var(--ink); padding-top: 8px; min-height: 118px; }
+#shift-read .figure { font-size: 27px; white-space: nowrap; }
+#shift-read > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; }  /* the three amounts stay level when a label wraps */
+#shift-read p { margin: 0; }
+#shift-read p:last-child { font-size: 16px; line-height: 1.35; }
+#jump { min-height: 1.2em; margin-bottom: 4px; }
+.playback.controls { flex-wrap: nowrap; align-items: start; margin-top: 10px; }
+#clock { flex: 1; min-width: 0; min-height: 4.5em; margin: 0; }
+.hint { margin: 10px 0 0; font-size: 16px; }
+#shift-table .num { width: 104px; }
+#shift-map { cursor: crosshair; touch-action: pan-y; }
+.plot { touch-action: pan-y; }
+#shift-plot { cursor: crosshair; }
+.plot .soft { fill: var(--soft); }
+#km { -webkit-appearance: none; appearance: none; display: block; height: 44px; margin: 0; background: linear-gradient(var(--ink), var(--ink)) center / 100% 2px no-repeat; cursor: ew-resize; }
+#km::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 26px; background: var(--ink); border: 2px solid var(--plate); outline: 1px solid var(--ink); }
+#km:focus-visible { outline: none; }
+#km:focus-visible::-webkit-slider-thumb { outline-width: 4px; }
+#km:focus-visible::-moz-range-thumb { outline-width: 4px; }
+#km::-moz-range-thumb { width: 10px; height: 22px; background: var(--ink); border: 2px solid var(--plate); outline: 1px solid var(--ink); border-radius: 0; }
+
+footer { font-size: 15px; padding-bottom: 36px; }
+footer > div { border-top: 1px solid var(--wake); padding-top: 14px; }
+footer h2 { font-size: 20px; letter-spacing: 0; }
+footer ul { margin: 0; padding-left: 16px; columns: 2; column-gap: 48px; }
+footer li { break-inside: avoid; margin-bottom: 6px; }
+
+@media (max-width: 1279px) {
+  .top { flex-wrap: wrap; gap: 0 20px; padding-top: 10px; }
+  .tabs { order: 3; flex: 1 0 100%; margin: 10px 0 0; }
+  .tabs a { flex: 1; min-height: 44px; padding: 4px 6px; }
+  #badge { margin-left: auto; }
+}
+@media (max-width: 1100px) {
+  #map .cols { grid-template: "text" "map" "finds" "table" / minmax(0, 1fr); }
+  #map-sheet { position: static; }
+  #repair .cols { grid-template-columns: minmax(0, 1fr); }
+  #clause { min-height: 0; }
+  /* One column. The way back runs up the left margin, the way out down the right. */
+  #flow { grid-template: ". read ." ". a ." 52px "back replay ." "back b ." 52px "back check c" "back down c" 52px "back fix c" ". d c" 52px ". abstain c" ". . c" 28px ". match c" ". note ." / 40px minmax(0, 600px) 40px; justify-content: center; }
+  #flow ul li:first-child { display: contents; }
+  #flow ul li:first-child .stamp { grid-area: match; }
+  #flow ul li:first-child p { grid-area: note; }
+  .to.a, .to.b, .to.d { justify-self: center; width: 0; height: auto; margin: 10px 0; align-items: center; justify-content: flex-start; white-space: nowrap; }
+  .to.a, .to.b, .to.d, .to.down { margin-right: 48px; }  /* left of centre, so the longest label clears the way out */
+  .to.a span, .to.b span, .to.d span { padding: 0 0 0 16px; }
+  .to.a::before, .to.b::before, .to.d::before { top: 0; bottom: 0; left: -1px; right: auto; border-width: 0 0 0 2px; }
+  .to.a::after, .to.b::after, .to.d::after { top: auto; bottom: 0; right: auto; left: -6px; transform: rotate(135deg); }
+  .to.back, .to.c { align-self: stretch; justify-self: stretch; width: auto; height: auto; align-items: flex-start; justify-content: center; writing-mode: vertical-rl; }
+  .to.back { margin: 28px 8px 28px 0; transform: rotate(180deg); }  /* turned round, so it reads upwards */
+  .to.c { margin: 28px 0 20px 8px; }
+  .to.back span, .to.c span { padding: 0; }
+  .to.back::before, .to.c::before { inset: 0 auto 0 0; width: 11px; border-width: 2px 2px 2px 0; }
+  .to.back::after, .to.c::after { inset: auto auto -4px 0; transform: rotate(225deg); }
+}
+@media (max-width: 900px) {
+  #shift .cols { grid-template: "read" "plot" "map" "more" "table" / minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .top, main, footer { padding-left: 16px; padding-right: 16px; }
+  .top { flex-direction: column; align-items: stretch; padding: 10px 0 0; }
+  .name, #badge { align-self: auto; width: auto; margin: 0; padding: 0 16px; }
+  .tabs { flex: none; }
+  #badge { margin-top: 4px; }
+  #badge u { display: none; }
+  #badge span { display: inline; margin-left: 8px; }
+  .tabs { font-size: 16px; }
+  .tabs a { padding: 4px 2px; white-space: normal; }
+  section { padding-top: 24px; }
+  .sheet { margin: 0 -16px; padding: 16px; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .pair { gap: 36px 0; }
+  .later { display: none; }  /* stacked, there is no neighbour to keep level with */
+  .pair > div { display: block; }
+  #box-detail { grid-template-columns: 1fr 1fr; gap: 6px 16px; min-height: 236px; }
+  #box-detail h3 { grid-column: 1 / -1; margin: 0; }
+  #shift-read { gap: 0 12px; min-height: 148px; }
+  #shift-read .figure { font-size: 17px; }
+  #shift-read p, #shift-read p:last-child { font-size: 14px; }
+  #jump { min-height: 2.4em; }
+  #shift-table .num { width: 84px; }
+  table { font-size: 15px; }
+  .num { font-size: 13px; }
+  th, td { padding-right: 8px; }
+  #levels { padding: 12px 8px; }
+  #levels td, #levels th { padding-left: 6px; padding-right: 6px; }
+  #levels tbody tr > * { height: 44px; vertical-align: middle; }
+  #diff button, #luck a { display: flex; align-items: center; min-height: 44px; }
+  #diff td, #diff tbody th { vertical-align: middle; }
+  summary { padding: 11px 0; }
+  #dean { padding-left: 12px; }
+  #walk ol, #next-step { flex: 1 0 100%; }
+  #walk li { flex: 1; }
+  #walk li button { width: 100%; height: 100%; }
+  .controls > div { flex: 1 0 100%; }
+  select { width: 100%; }
+  select, .controls button, .choice button, #walk button { min-height: 44px; }
+  footer ul { columns: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; animation: none !important; }
+  #replay { display: none; }
+}
+/* Fills carry meaning here, next to a border and a word. Keep them where the system replaces colours. */
+@media (forced-colors: active) {
+  #ground, #ground-note { display: none; }
+  #replay { border: 1px solid; }
+  .map svg, .plot svg, .grid svg, .stamp, .key i, #levels .on, #levels .off, #km { forced-color-adjust: none; }
+  .map svg, .plot svg { background: var(--plate); }
+  #levels .on, #levels .off, .stamp { color: var(--ink); }
+  .stamp.abstain { color: var(--plate); }
+  .tabs a[aria-selected=true], [aria-pressed=true], #walk [aria-current], #levels [aria-current] th { outline: 3px solid Highlight; outline-offset: -4px; }
+}
+@media print {
+  @page { margin: 14mm; }
+  body { background: none; color: var(--ink); font-size: 10.5pt; }
+  .sheet { margin: 0; padding: 0; }
+  .name, #badge { padding: 0; }
+  #ground-note { display: none; }
+  .name p, #badge span { color: var(--soft); }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #ground, #replay, #how-link, .tabs, .findings, .controls, .choice, #walk, #km, .hint, [data-needs-live], [data-needs-snapshot] { display: none !important; }
+  .top, main, footer { max-width: none; padding-left: 0; padding-right: 0; }
+  .later { visibility: visible; }
+  #badge { margin-left: auto; }
+  .map svg, .plot svg, .grid svg { height: auto; max-height: 120mm; }
+  #map .cols, #repair .cols, #shift .cols, .pair, .pair > div { display: block; }
+  .pair > div + div { break-before: page; }
+  .cols > * { margin-bottom: 14px; }
+  #how { margin: 0; break-before: page; }
+  #flow { zoom: 0.7; }  /* the whole loop on one sheet of paper */
+  .scroll { overflow: visible; }
+  #levels tbody tr > * { height: auto; }
+  #clause, #box-detail { min-height: 0; }
+  table, blockquote, .map, .plot, #box-detail, .pair > div > div, ol.steps li, footer > div { break-inside: avoid; }
+  h2, h3, caption { break-after: avoid; }
+}
+</style>
+</head>
+<body>
+<canvas id="ground" aria-hidden="true"></canvas>
+<header>
+  <div class="top">
+    <div class="name"><h1>Trigger Trial</h1><p>Audit of Jamaica's US$150 million catastrophe bond</p></div>
+    <div class="tabs" role="tablist" aria-label="Views"><a role="tab" id="tab-map" href="#map" aria-controls="map">Coverage</a><a role="tab" id="tab-repair" href="#repair" aria-controls="repair">Rule diff</a><a role="tab" id="tab-tamper" href="#tamper" aria-controls="tamper">Tamper test</a><a role="tab" id="tab-shift" href="#shift" aria-controls="shift">Track shift</a></div>
+    <p id="badge" role="status"></p>
+  </div>
+</header>
+<p id="said" class="sr" role="status"></p>
+<main>
+  <section id="map" role="tabpanel" aria-labelledby="tab-map">
+    <div class="cols">
+      <div id="map-text">
+        <h2 id="headline" tabindex="-1"></h2>
+        <p>The bond's payout clause was turned into code, recorded storms were replayed through it, and a sealed checker compared the payouts with the issuer's table. Each box pays when a storm's central pressure inside it falls to Level One, and pays in full at Level Two.</p>
+        <button id="replay">Replay the nine storms</button>
+        <a href="#how" id="how-link">How the check works</a>
+        <p id="ground-note"></p>
+      </div>
+      <div id="map-sheet" class="sheet">
+        <div class="map" id="audit-map"></div>
+        <div id="box-detail"></div>
+        <ul class="key" id="audit-key"></ul>
+      </div>
+      <nav class="findings" aria-labelledby="findings-title"><h2 id="findings-title">Key findings</h2><ul id="findings"></ul></nav>
+      <div class="scroll sheet" id="levels"></div>
+    </div>
+    <div id="how">
+      <h2 id="how-title" tabindex="-1">How the check works</h2>
+      <p>The model reads the contract and may suggest a repair. It is never shown the issuer's table and does not decide whether the payouts match. The last line of each step is what happened for this bond.</p>
+      <div class="sheet" id="flow"></div>
+    </div>
+  </section>
+
+  <section id="repair" role="tabpanel" aria-labelledby="tab-repair" hidden>
+    <h2 id="repair-title" tabindex="-1"></h2>
+    <p id="repair-intro"></p>
+    <div class="sheet">
+    <div class="cols">
+      <div>
+        <div class="scroll" id="diff"></div>
+        <div id="clause"></div>
+      </div>
+      <div id="dean">
+        <h3>What the change does to Dean 2007</h3>
+        <p id="tie"></p>
+        <div class="choice" role="group" aria-label="Reading shown on the scale"><button data-reading="before">First reading</button><button data-reading="after">After repair</button></div>
+        <p id="dean-pays"><span class="figure" id="dean-usd"></span> paid out</p>
+        <div class="plot" id="dean-line"></div>
+        <div class="scroll" id="dean-compare"></div>
+      </div>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Replay, step by step</h3>
+        <div id="repair-run"></div>
+      </div>
+      <div>
+        <h3>Why this is not proof</h3>
+        <div id="luck"></div>
+      </div>
+    </div>
+    <details><summary>Gate 0 results: the runs these findings come from</summary><div class="scroll" id="arms"></div></details>
+    </div>
+  </section>
+
+  <section id="tamper" role="tabpanel" aria-labelledby="tab-tamper" hidden>
+    <h2 tabindex="-1">One printed level was altered. Does the check notice?</h2>
+    <p>Only if a storm tests that level. The number was changed before the model saw the map. These runs were recorded with two readers and are replayed here as the one-reader design, with the second reader's answer left out.</p>
+    <div class="sheet">
+      <div id="walk" role="group" aria-label="Walk through both altered maps"></div>
+      <div class="pair" id="tampers"></div>
+    </div>
+  </section>
+
+  <section id="shift" role="tabpanel" aria-labelledby="tab-shift" hidden>
+    <h2 tabindex="-1">How far would each track have to move to change the payout?</h2>
+    <p id="shift-intro"></p>
+    <div class="sheet">
+    <div class="controls">
+      <div><label for="storm">Storm</label><select id="storm"></select></div>
+      <button data-storm="AL022024" data-km="8">Beryl, 8 km north</button>
+      <button data-storm="AL041980" data-km="-45">Allen, 45 km south</button>
+    </div>
+    <div class="cols">
+      <div id="shift-left">
+        <div class="map" id="shift-map"></div>
+        <div class="playback controls"><button id="play">Play track</button><p id="clock"></p></div>
+        <ul class="key">
+          <li><i class="o"></i>Track as shifted</li><li><i class="l"></i>Position off the 6-hour cycle, such as landfall</li><li><i class="f"></i>Track as recorded</li>
+          <li><i class="r"></i>±5.6 km, rounding in the track data</li><li><i class="p"></i>Box pays</li>
+        </ul>
+      </div>
+      <div id="shift-read">
+        <div><p class="soft" id="read-where"></p><p class="figure" id="read-now"></p><p id="read-rate"></p></div>
+        <div><p class="soft">If pressure is rounded down</p><p class="figure" id="read-down" data-split="down"></p><p id="read-down-rate"></p></div>
+        <div><p class="soft">Spread across all readings</p><p class="figure" id="read-gap" data-split="gap"></p><p id="read-gap-why"></p></div>
+      </div>
+      <div id="shift-dial">
+        <h3 id="jump"></h3>
+        <div class="plot" id="shift-plot"></div>
+        <label class="sr" for="km">Shift the track, in kilometres north or south</label>
+        <input type="range" id="km">
+        <ul class="key"><li><i class="r"></i>±5.6 km, rounding in the track data</li><li><i class="s"></i><span id="spread-key"></span></li></ul>
+        <p class="soft hint">Point at the chart or the map to preview a shift, click or tap to move the track there. On the slider, arrow keys take one step, Page Up and Page Down 5 km.</p>
+      </div>
+      <div class="scroll" id="shift-table"></div>
+      <div id="shift-more"></div>
+    </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div>
+    <h2>Limits and sources</h2>
+    <div id="limits"></div>
+  </div>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

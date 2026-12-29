@@ -1,0 +1,10 @@
+{
+ "run_id": "gate0_baseline_b_4_retry2",
+ "status": "API_ERROR",
+ "failure": "ReadError: [WinError 10054] An existing connection was forcibly closed by the remote host",
+ "seconds": 164.7,
+ "arm": "baseline_b",
+ "commit": "0271b370cb3e309c05f262b33bfa0d4aea83ad0f",
+ "model": "gemini-helium",
+ "effort": "high"
+}
