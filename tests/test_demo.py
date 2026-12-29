@@ -190,6 +190,8 @@ def test_repository_holds_no_prospectus_image_or_key():
     if p.returncode:
         pytest.skip("not a git checkout")
     names = p.stdout.splitlines()
-    assert names and not [n for n in names if re.search(r"\.(pdf|png|jpe?g|webp|gif|env)$|^(private|traces|sealed/state)/", n, re.I)]
+    # Named one by one, so that no other image can slip in: these are screenshots of the demo page, used by the README.
+    ours = {f"docs/{n}.webp" for n in ("coverage", "how-it-works", "rule-diff", "tamper-test", "track-shift")}
+    assert names and not [n for n in names if n not in ours and re.search(r"\.(pdf|png|jpe?g|webp|gif|env)$|^(private|traces|sealed/state)/", n, re.I)]
     keys = [n for n in names if (ROOT / n).is_file() and re.search(rb"AIza[\w-]{30}", (ROOT / n).read_bytes())]
     assert keys == []
