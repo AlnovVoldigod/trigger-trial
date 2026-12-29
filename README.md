@@ -1,5 +1,7 @@
 # Trigger Trial
 
+**Live demo:** <https://trigger-trial.vercel.app> (the precomputed snapshot; run it locally for the live engine)
+
 Trigger Trial turns the payout clause of a catastrophe bond into code, replays recorded hurricanes through it, and asks a
 sealed checker whether the payouts match the issuer's table. When they match, it says how little that proves: for Jamaica's
 US$150 million 2024 bond, nine storms agree with the reading, and they test 5 of its 38 payout levels.
